@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 
 import '../shared/utils/current_date_provider.dart';
 import 'database/app_database.dart';
@@ -7,6 +8,7 @@ import 'dominio/activos.dart';
 import 'dominio/agenda.dart';
 import 'dominio/bolsillos.dart';
 import 'dominio/categorias.dart';
+import 'dominio/cierre.dart';
 import 'dominio/cuaderno.dart';
 import 'dominio/cuentas.dart';
 import 'dominio/deseos.dart';
@@ -17,9 +19,12 @@ import 'dominio/grupos.dart';
 import 'dominio/inversiones.dart';
 import 'dominio/mercado.dart';
 import 'dominio/metas.dart';
+import 'dominio/mostrador.dart';
 import 'dominio/movimientos.dart';
 import 'dominio/panel.dart';
+import 'dominio/partida_futuro.dart';
 import 'dominio/productos.dart';
+import 'dominio/rio.dart';
 import 'dominio/suscripciones.dart';
 import 'dominio/tasas.dart';
 
@@ -130,3 +135,46 @@ final tuAnoProvider = FutureProvider.autoDispose.family<TuAno, int>((Ref ref, in
   ref.watch(cambiosProvider);
   return ref.watch(appDatabaseProvider).tuAno(ano);
 });
+
+final FutureProvider<PartidaFuturo> partidaProvider = _lista(
+  (AppDatabase db) => db.partidaDelFuturo(),
+);
+final FutureProvider<List<DecisionFutura>> decisionesProvider = _lista(
+  (AppDatabase db) => db.decisionesFuturas(),
+);
+final FutureProvider<Negocio?> negocioProvider = _lista((AppDatabase db) => db.negocio());
+final FutureProvider<List<Articulo>> articulosProvider = _lista((AppDatabase db) => db.articulos());
+
+/// Lo que depende de un año, un mes o un periodo, calculado de nuevo con cada cambio.
+FutureProviderFamily<T, P> _familia<T, P>(Future<T> Function(AppDatabase db, P p) leer) =>
+    FutureProvider.autoDispose.family<T, P>((Ref ref, P p) {
+      ref
+        ..watch(cambiosProvider)
+        ..watch(currentDateProvider);
+      return leer(ref.watch(appDatabaseProvider), p);
+    });
+
+final FutureProviderFamily<Rio, int> rioProvider = _familia(
+  (AppDatabase db, int ano) => db.rio(ano),
+);
+
+typedef TramoDeRama = ({String rama, String desde, String hasta});
+final FutureProviderFamily<List<LugarDeRama>, TramoDeRama> lugaresDeRamaProvider = _familia(
+  (AppDatabase db, TramoDeRama t) => db.lugaresDeRama(t.rama, t.desde, t.hasta),
+);
+
+/// `null` es el mes que toca cerrar.
+final FutureProviderFamily<Cierre, String?> cierreProvider = _familia(
+  (AppDatabase db, String? mes) => db.cierre(mes),
+);
+
+typedef PeriodoDeVentas = ({String desde, String hasta});
+final FutureProviderFamily<List<Venta>, PeriodoDeVentas> ventasProvider = _familia(
+  (AppDatabase db, PeriodoDeVentas p) => db.ventas(p.desde, p.hasta),
+);
+final FutureProviderFamily<ResumenDeVentas, PeriodoDeVentas> resumenDeVentasProvider = _familia(
+  (AppDatabase db, PeriodoDeVentas p) => db.resumenDeVentas(p.desde, p.hasta),
+);
+final FutureProviderFamily<Caja, String> cajaProvider = _familia(
+  (AppDatabase db, String dia) => db.caja(dia),
+);

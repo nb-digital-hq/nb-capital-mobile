@@ -12,6 +12,9 @@ teléfono, y se vuelve a pedir tras un minuto fuera. No tapa los widgets ni prot
 
 **¿Es asesoría financiera?** No. Los cálculos orientan con lo que tú anotas.
 
+**¿Por qué Tu futuro no coincide con lo que tengo hoy?** Parte de tus últimos meses completos, sin contar el actual. En
+«Supuestos» puedes poner tus propias cifras.
+
 **No encuentra el PC.** Comprueba que esté encendido, con NB Capital abierto y en la misma red. Las redes de
 invitados suelen aislar los equipos entre sí.
 

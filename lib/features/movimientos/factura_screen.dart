@@ -127,7 +127,7 @@ class _FacturaScreenState extends State<FacturaScreen> {
                         children: <Widget>[
                           Cifra(
                             rotulo: tc.comun.total,
-                            valor: dinero(f.total, monedaPrincipal),
+                            valor: dinero(f.total, monedaPrincipal, siempre: true),
                             grande: true,
                           ),
                           const SizedBox(height: ScSpace.l),
@@ -138,7 +138,10 @@ class _FacturaScreenState extends State<FacturaScreen> {
                               Cifra(rotulo: tc.comun.fecha, valor: context.fechaCorta(f.fecha)),
                             if (f.nit != null) Cifra(rotulo: t.emisor, valor: f.nit!),
                             if (f.iva != null)
-                              Cifra(rotulo: t.iva, valor: dinero(f.iva, monedaPrincipal)),
+                              Cifra(
+                                rotulo: t.iva,
+                                valor: dinero(f.iva, monedaPrincipal, siempre: true),
+                              ),
                           ]),
                           const SizedBox(height: ScSpace.l),
                           FilledButton(

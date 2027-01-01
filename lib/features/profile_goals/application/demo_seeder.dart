@@ -15,8 +15,11 @@ import '../../../core/dominio/grupos.dart';
 import '../../../core/dominio/inversiones.dart';
 import '../../../core/dominio/mercado.dart';
 import '../../../core/dominio/metas.dart';
+import '../../../core/dominio/mostrador.dart';
 import '../../../core/dominio/movimientos.dart';
+import '../../../core/dominio/partida_futuro.dart';
 import '../../../core/dominio/perfil.dart';
+import '../../../core/dominio/plantillas_futuro.dart';
 import '../../../core/dominio/productos.dart';
 import '../../../core/dominio/suscripciones.dart';
 import '../../../core/dominio/tasas.dart';
@@ -97,6 +100,10 @@ const Map<String, (String, String)> _traducido = <String, (String, String)>{
   'Café molido': ('Ground coffee', 'Café moído'),
   'Aceite': ('Oil', 'Óleo'),
   'Huevos': ('Eggs', 'Ovos'),
+  'Torta de zanahoria': ('Carrot cake', 'Bolo de cenoura'),
+  'Galletas x 6': ('Cookies x 6', 'Biscoitos x 6'),
+  'Café': ('Coffee', 'Café'),
+  'Domicilio': ('Delivery', 'Entrega'),
 };
 
 /// Llena una base vacía con la persona de demostración de la suite: las mismas cuentas,
@@ -307,6 +314,7 @@ Future<void> sembrarDemo(AppDatabase db, {required DateTime ahora, required Stri
     int objetivo,
     int dias,
     int? bolsillo, [
+    String? escena,
     String ritmo = 'monthly',
   ]) => db.guardarMeta(
     titulo: t(titulo),
@@ -316,6 +324,7 @@ Future<void> sembrarDemo(AppDatabase db, {required DateTime ahora, required Stri
     ritmo: ritmo,
     fechaLimite: en(dias),
     bolsillo: bolsillo,
+    escena: escena,
   );
   final int playa = await meta(
     'Viaje a la playa',
@@ -323,12 +332,20 @@ Future<void> sembrarDemo(AppDatabase db, {required DateTime ahora, required Stri
     4800000,
     190,
     viaje,
+    'travel',
   );
   await db.guardarHito(playa, t('Tiquetes'), pesos(1600000), fecha: en(60));
   await db.guardarHito(playa, t('Hotel'), pesos(2200000), fecha: en(120));
-  await meta('Fondo de seis meses', 'Dormir tranquilo si algo pasa.', 18000000, 540, emergencias);
-  await meta('Cuota inicial de vivienda', 'Dejar de pagar arriendo.', 60000000, 1460, null);
-  await meta('Curso de inglés', null, 2400000, 120, null, 'weekly');
+  await meta(
+    'Fondo de seis meses',
+    'Dormir tranquilo si algo pasa.',
+    18000000,
+    540,
+    emergencias,
+    'rainy',
+  );
+  await meta('Cuota inicial de vivienda', 'Dejar de pagar arriendo.', 60000000, 1460, null, 'home');
+  await meta('Curso de inglés', null, 2400000, 120, null, 'study', 'weekly');
   for (final (String titulo, int precio, int prioridad, String nivel, int? dias)
       in const <(String, int, int, String, int?)>[
         ('Silla ergonómica', 890000, 1, 'need', 45),
@@ -605,6 +622,82 @@ Future<void> sembrarDemo(AppDatabase db, {required DateTime ahora, required Stri
       );
     }
   }
+  // Tu futuro: un plan con carro y otro con viaje.
+  final String mes = clave(ahora).substring(0, 7);
+  for (final DecisionFutura d in <DecisionFutura>[
+    decisionNueva('car', plan: 1, empieza: sumarMeses(mes, 8), ingreso: 0).con(
+      precio: pesos(52000000),
+      inicial: pesos(12000000),
+      tasaBp: 1750,
+      meses: 48,
+      mensual: pesos(350000),
+    ),
+    decisionNueva(
+      'job',
+      plan: 1,
+      empieza: sumarMeses(mes, 4),
+      ingreso: 0,
+    ).con(ingreso: pesos(9200000)),
+    decisionNueva(
+      'trip',
+      plan: 2,
+      empieza: sumarMeses(mes, 6),
+      ingreso: 0,
+    ).con(unico: pesos(4800000), mensual: 0, meses: 0),
+  ]) {
+    await db.guardarDecision(d);
+  }
+
+  // El Mostrador: una repostería pequeña.
+  await db.guardarNegocio(
+    Negocio(nombre: 'Dulce Nube', contacto: '300 555 0147', cuenta: billetera),
+  );
+  Future<int> articulo(String nombre, int precio, int? costo, String icono, [int? hay]) =>
+      db.guardarArticulo(
+        Articulo(
+          nombre: t(nombre),
+          precio: pesos(precio),
+          costo: costo == null ? null : pesos(costo),
+          conExistencias: hay != null,
+          avisarEn: 6,
+          icono: icono,
+        ),
+        iniciales: hay ?? 0,
+      );
+  final int torta = await articulo('Torta de zanahoria', 58000, 27000, 'regalo', 6);
+  final int galletas = await articulo('Galletas x 6', 14000, 5200, 'cubiertos', 24);
+  final int brownie = await articulo('Brownie', 6500, 2400, 'cubiertos', 30);
+  final int cafe = await articulo('Café', 4000, 1100, 'corazon');
+  await articulo('Domicilio', 7000, null, 'bus');
+  LineaDeVenta linea(int id, String nombre, int cantidad, int precio) =>
+      (articulo: id, nombre: t(nombre), cantidad: cantidad, precio: pesos(precio));
+  for (final NuevaVenta v in <NuevaVenta>[
+    NuevaVenta(
+      lineas: <LineaDeVenta>[linea(brownie, 'Brownie', 4, 6500), linea(cafe, 'Café', 4, 4000)],
+      metodo: 'cash',
+      cuenta: billetera,
+    ),
+    NuevaVenta(
+      lineas: <LineaDeVenta>[linea(torta, 'Torta de zanahoria', 1, 58000)],
+      metodo: 'transfer',
+      cuenta: billetera,
+    ),
+    NuevaVenta(
+      lineas: <LineaDeVenta>[linea(galletas, 'Galletas x 6', 3, 14000)],
+      metodo: 'card',
+      descuento: pesos(2000),
+      cuenta: billetera,
+    ),
+    NuevaVenta(
+      lineas: <LineaDeVenta>[linea(torta, 'Torta de zanahoria', 2, 58000)],
+      metodo: 'credit',
+      cliente: marta,
+      cuotas: 2,
+    ),
+  ]) {
+    await db.registrarVenta(v);
+  }
+
   await db.writeUiPreference(SuiteService.prefPublicar, '1');
   await db.writeUiPreference(SuiteService.prefMontos, '1');
 }

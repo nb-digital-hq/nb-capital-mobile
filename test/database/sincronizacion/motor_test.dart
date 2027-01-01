@@ -221,4 +221,53 @@ void main() {
       }
     },
   );
+
+  test('actualizar desde la 1.0.0 conserva todo, con su identidad, y suma lo nuevo', () async {
+    final carpeta = Directory.systemTemp.createTempSync('nb-sync-v3-');
+    try {
+      final archivo = File('${carpeta.path}/base.sqlite');
+      final v3 = sqlite3.open(archivo.path)
+        ..execute(esquemaInicial)
+        ..execute(esquemaSincronizacion)
+        ..execute(migracionesPosterioresSincronizacion.first)
+        ..execute('PRAGMA user_version = 3')
+        ..execute("INSERT INTO goals (title, target_minor, currency) VALUES ('Viaje', 900, 'COP')");
+      final String antes =
+          v3
+                  .select("SELECT registro FROM sc_sync_identidades WHERE tabla = 'goals'")
+                  .single
+                  .values
+                  .single!
+              as String;
+      v3.close();
+      final actual = AppDatabase(NativeDatabase(archivo));
+      try {
+        expect(await entero(actual, 'PRAGMA user_version'), AppDatabase.versionDelEsquema);
+        expect(
+          await entero(actual, 'SELECT sum(target_minor) FROM goals WHERE scene IS NULL'),
+          900,
+        );
+        expect(await entero(actual, 'SELECT count(*) FROM shop_products'), 0);
+        expect(
+          await entero(
+            actual,
+            "SELECT count(*) FROM sc_sync_identidades WHERE tabla = 'goals' AND registro = '$antes'",
+          ),
+          1,
+        );
+        // Lo nuevo de una meta de antes también viaja.
+        await actual.customStatement("UPDATE goals SET scene = 'beach'");
+        expect(
+          (await MotorDeSincronizacion(
+            actual,
+          ).pendientes()).where((c) => c.entidad == EntidadSincronizada.meta).single.registro,
+          antes,
+        );
+      } finally {
+        await actual.close();
+      }
+    } finally {
+      carpeta.deleteSync(recursive: true);
+    }
+  });
 }

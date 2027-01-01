@@ -1,9 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/sc_colors.dart';
 import '../theme/sc_estilo.dart';
 import '../theme/sc_theme.dart';
 import '../theme/sc_tokens.dart';
+
+/// El alto de una fila de píldoras que se desplaza: crece con la letra grande.
+double altoDePildoras(BuildContext context) =>
+    math.max(48, MediaQuery.textScalerOf(context).scale(19) + 18);
 
 /// Píldora de selección o filtro.
 ///
@@ -69,6 +75,7 @@ class ChipPill extends StatelessWidget {
                 padding: EdgeInsets.fromLTRB(icon != null ? 12 : 16, 8, 16, 8),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     if (icon != null) ...<Widget>[
                       Icon(icon, size: 16, color: resolvedIconColor),

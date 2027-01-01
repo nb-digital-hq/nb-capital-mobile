@@ -19,7 +19,7 @@ part 'app_database.g.dart';
 @DriftDatabase(include: {'tablas.drift', 'preferencias.drift'})
 class AppDatabase extends _$AppDatabase {
   /// La versión del esquema compartido con el escritorio.
-  static const versionDelEsquema = 3;
+  static const versionDelEsquema = 4;
 
   AppDatabase([QueryExecutor? executor])
     : _autoSeed = executor == null,

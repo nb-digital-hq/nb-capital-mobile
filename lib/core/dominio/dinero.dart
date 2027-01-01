@@ -51,6 +51,25 @@ void fijarFormato({required String pais, required String moneda}) {
 
 String get monedaPrincipal => _principal;
 
+/// Lo que se ve en lugar de una cifra cuando los montos están ocultos.
+const String montoOculto = '••••';
+
+/// Una cifra estimada, sin céntimos: darlos sería fingir una precisión que no tiene.
+int estimado(int monto) => (monto / 100).round() * 100;
+
+/// Una cifra lejana, con cuatro cifras significativas: «alrededor de 154.600.000».
+int aproximado(int monto) {
+  int paso = 100;
+  while (monto.abs() ~/ paso >= 10000) {
+    paso *= 10;
+  }
+  return (monto / paso).round() * paso;
+}
+
+/// Ocultar los montos en toda la app: para abrirla en el bus o al compartir pantalla. Lo
+/// fija `montosOcultosProvider`; no cifra ni borra nada.
+bool montosOcultos = false;
+
 _Convencion get _convencion => switch (_pais) {
   'MX' || 'PE' || 'US' || 'GT' || 'DO' || 'PA' => const _Convencion(',', '.'),
   'ES' => const _Convencion('.', ',', detras: true),
@@ -105,9 +124,12 @@ String cifra(int minor, String moneda) {
       : entero;
 }
 
-/// `125000000` en COP → `$ 1.250.000`. Con [signo], lo positivo lleva `+`.
-String dinero(int? minor, String moneda, {bool signo = false}) {
+/// `125000000` en COP → `$ 1.250.000`. Con [signo], lo positivo lleva `+`. Con los montos
+/// ocultos, `••••`, salvo con [siempre]: un recibo o el precio de un artículo son para
+/// enseñarlos.
+String dinero(int? minor, String moneda, {bool signo = false, bool siempre = false}) {
   if (minor == null) return '—';
+  if (montosOcultos && !siempre) return montoOculto;
   final String s = minor < 0
       ? '-'
       : signo && minor > 0
@@ -121,6 +143,7 @@ String dinero(int? minor, String moneda, {bool signo = false}) {
 /// Para sitios estrechos: `1,3 M`, `850 k`. Por debajo de diez mil, la cifra entera.
 String dineroCorto(int? minor, String moneda) {
   if (minor == null) return '—';
+  if (montosOcultos) return montoOculto;
   final double u = minor.abs() / 100;
   if (u < 10000) return dinero((minor / 100).round() * 100, moneda);
   final (double v, String sufijo) = u >= 999500000

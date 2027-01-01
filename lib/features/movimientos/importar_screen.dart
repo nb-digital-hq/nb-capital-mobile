@@ -385,7 +385,7 @@ class _FilaRevision extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              dinero(d.monto, moneda, signo: true),
+              dinero(d.monto, moneda, signo: true, siempre: true),
               style: context.type.label.copyWith(color: d.monto > 0 ? c.success : c.text),
             ),
             IconButton(

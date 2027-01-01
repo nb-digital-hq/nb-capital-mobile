@@ -32,6 +32,15 @@ Future<void> _populateEveryTable(AppDatabase db) async {
       for (final QueryRow r in await db.customSelect("PRAGMA foreign_key_list('$tabla')").get())
         r.read<String>('from'): r.read<String>('table'),
     };
+    // Una columna con lista cerrada se siembra con el primer valor que admite.
+    final String creacion = await db
+        .customSelect("SELECT sql FROM sqlite_master WHERE name = '$tabla'")
+        .map((QueryRow r) => r.read<String>('sql'))
+        .getSingle();
+    final Map<String, String> admitidos = <String, String>{
+      for (final RegExpMatch m in RegExp(r'CHECK \("(\w+)" IN \(.([^\x27]*)').allMatches(creacion))
+        m[1]!: m[2]!,
+    };
     final List<String> columnas = <String>[], valores = <String>[];
     for (final QueryRow c in await db.customSelect("PRAGMA table_info('$tabla')").get()) {
       final String nombre = c.read<String>('name');
@@ -41,6 +50,8 @@ Future<void> _populateEveryTable(AppDatabase db) async {
       valores.add(
         referencias.containsKey(nombre)
             ? '(SELECT min(id) FROM "${referencias[nombre]}")'
+            : admitidos.containsKey(nombre)
+            ? "'${admitidos[nombre]}'"
             : c.read<String>('type') == 'TEXT'
             ? "'x'"
             : '1',

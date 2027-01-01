@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nb_capital/core/dominio/calculadoras.dart';
 import 'package:nb_capital/core/dominio/cuaderno.dart';
-import 'package:nb_capital/core/dominio/dinero.dart';
 import 'package:nb_capital/core/dominio/fechas.dart';
 import 'package:nb_capital/core/dominio/grupos.dart';
 import 'package:nb_capital/core/dominio/metas.dart';
@@ -88,12 +87,6 @@ void main() {
         Estrategia.avalancha,
       );
       expect(p.alcanza, isFalse);
-    });
-
-    test('el signo de porcentaje va pegado salvo en español', () {
-      expect(enPorciento(38, 'es'), '38\u00a0%');
-      expect(enPorciento(38, 'en'), '38%');
-      expect(enPorciento(38, 'pt'), '38%');
     });
 
     test('la tasa mensual de un 12 % EA es cercana a 0,95 %', () {

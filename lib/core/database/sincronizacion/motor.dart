@@ -14,10 +14,13 @@ import '../app_database.dart';
 enum TipoDeColumna { texto, real, entero, booleano }
 
 class ColumnaCompartida {
-  const ColumnaCompartida(this.nombre, this.tipo, this.nulo);
+  const ColumnaCompartida(this.nombre, this.tipo, this.nulo, this.desde);
   final String nombre;
   final TipoDeColumna tipo;
   final bool nulo;
+
+  /// Nivel del contrato en el que apareció.
+  final int desde;
 }
 
 class AlternativaNatural {
@@ -29,7 +32,7 @@ class AlternativaNatural {
 /// Adaptador declarativo de una tabla. Los nombres que llegan a SQL salen de aquí,
 /// nunca del escritorio.
 class TablaCompartida {
-  const TablaCompartida({
+  TablaCompartida({
     required this.tabla,
     required this.entidad,
     required this.clave,
@@ -38,8 +41,12 @@ class TablaCompartida {
     required this.columnas,
     required this.referencias,
     required this.natural,
+    required this.desde,
   });
   final String tabla;
+
+  /// Nivel del contrato en el que apareció.
+  final int desde;
   final EntidadSincronizada entidad;
   final String clave;
 
@@ -52,13 +59,16 @@ class TablaCompartida {
   final List<ColumnaCompartida> columnas;
   final Map<String, String> referencias;
   final List<AlternativaNatural> natural;
+
+  /// Lo que se le añadió después: un equipo de un nivel anterior no lo manda ni lo entiende.
+  late final List<ColumnaCompartida> nuevas = columnas.where((c) => c.desde > desde).toList();
 }
 
 final List<TablaCompartida> tablasCompartidas = _cargar();
 
 List<TablaCompartida> _cargar() {
   final json = jsonDecode(adaptadoresSincronizacionV1) as Map<String, Object?>;
-  if (json['version'] != 1) throw StateError('SYNC_SPEC');
+  if (json['version'] != 1 || json['contrato'] != nivelDelContrato) throw StateError('SYNC_SPEC');
   return [
     for (final t in (json['tablas']! as List).cast<Map<String, Object?>>())
       TablaCompartida(
@@ -67,12 +77,14 @@ List<TablaCompartida> _cargar() {
         clave: t['clave']! as String,
         unico: t['unico']! as bool,
         publicarSi: t['publicar_si'] as String?,
+        desde: t['desde']! as int,
         columnas: [
           for (final c in (t['columnas']! as List).cast<Map<String, Object?>>())
             ColumnaCompartida(
               c['nombre']! as String,
               TipoDeColumna.values.byName(c['tipo']! as String),
               c['nulo']! as bool,
+              c['desde']! as int,
             ),
         ],
         referencias: (t['referencias']! as Map).cast<String, String>(),
@@ -453,13 +465,22 @@ class MotorDeSincronizacion {
   }
 
   /// Cambios locales sin confirmar, con sus dependencias desconocidas para el escritorio.
-  Future<List<CambioSincronizado>> pendientes({int limite = maxCambiosPorLote}) async {
+  ///
+  /// Lo que el escritorio no conoce en ese [nivel] del contrato espera aquí, sin ocupar sitio.
+  Future<List<CambioSincronizado>> pendientes({
+    int limite = maxCambiosPorLote,
+    int nivel = nivelDelContrato,
+  }) async {
+    final espera = [
+      for (final t in tablasCompartidas)
+        if (t.desde > nivel) "'${t.tabla}'",
+    ].join(', ');
     final filas = await _filas(
       'SELECT d.registro FROM sc_sync_diario d '
       'JOIN sc_sync_identidades i USING (registro) '
       'JOIN sc_sync_revisiones r USING (registro) '
       'WHERE d.origen IS NULL AND i.en_conflicto = 0 AND r.revision > i.compartida '
-      'ORDER BY d.seq LIMIT ?',
+      'AND i.tabla NOT IN ($espera) ORDER BY d.seq LIMIT ?',
       [limite],
     );
     final cambios = <CambioSincronizado>[];
@@ -468,7 +489,7 @@ class MotorDeSincronizacion {
       // Un registro viaja siempre con lo que necesita: si no cabe entero, va en el lote
       // siguiente. Un lote por encima del máximo lo rechaza el escritorio completo.
       final grupo = <CambioSincronizado>[];
-      await _emitir(f.read<String>('registro'), grupo, emitidos, 0);
+      await _emitir(f.read<String>('registro'), grupo, emitidos, 0, nivel);
       if (cambios.isNotEmpty && cambios.length + grupo.length > limite) break;
       cambios.addAll(grupo);
     }
@@ -480,6 +501,7 @@ class MotorDeSincronizacion {
     List<CambioSincronizado> cambios,
     Set<String> emitidos,
     int profundidad,
+    int nivel,
   ) async {
     if (profundidad > 4 || !emitidos.add(registro)) return;
     final i = await _filas(
@@ -500,9 +522,12 @@ class MotorDeSincronizacion {
             [r],
           );
           if (dep.isNotEmpty && dep.single.read<int>('compartida') == 0) {
-            await _emitir(r, cambios, emitidos, profundidad + 1);
+            await _emitir(r, cambios, emitidos, profundidad + 1, nivel);
           }
         }
+      }
+      for (final c in t.nuevas) {
+        if (c.desde > nivel) datos.remove(c.nombre);
       }
     }
     cambios.add(
@@ -556,6 +581,8 @@ class MotorDeSincronizacion {
     final ahora = i.single.read<int>('eliminado') == 1
         ? null
         : await leer(t, i.single.read<String>('clave'));
+    // Solo cuenta lo que se envió: a un nivel anterior no viajan las columnas nuevas.
+    ahora?.removeWhere((k, _) => c.datos?.containsKey(k) == false);
     return jsonEncode(ahora) == jsonEncode(c.datos);
   }
 
@@ -573,7 +600,8 @@ class MotorDeSincronizacion {
   }) async {
     var aplicados = 0;
     await _escritura(() async {
-      for (final c in cambios) {
+      for (final llegado in cambios) {
+        final c = await _completar(llegado);
         final estado = await _filas(
           'SELECT i.compartida, i.en_conflicto, coalesce(r.revision, 0) AS revision '
           'FROM sc_sync_identidades i LEFT JOIN sc_sync_revisiones r USING (registro) '
@@ -584,6 +612,10 @@ class MotorDeSincronizacion {
           final compartida = estado.single.read<int>('compartida');
           final pendiente = estado.single.read<int>('revision') > compartida;
           final enConflicto = estado.single.read<int>('en_conflicto') == 1;
+          if (!pendiente && c.base + 1 == compartida && await _ponerLoNuevo(pc, c)) {
+            aplicados++;
+            continue;
+          }
           if (conocidos != null && c.base < compartida) {
             await _contrastar(c, compartida);
             continue;
@@ -603,7 +635,7 @@ class MotorDeSincronizacion {
           await _ejecutar('ROLLBACK TO cambio');
           await _ejecutar('RELEASE cambio');
           if (e is FalloDeSincronizacion) {
-            pospuestos?.add(c);
+            pospuestos?.add(llegado);
           } else if (!_esRestriccion(e)) {
             rethrow;
           }
@@ -613,6 +645,73 @@ class MotorDeSincronizacion {
     if (aplicados > 0) _db.markTablesUpdated(_db.allTables);
     return aplicados;
   }
+
+  /// Un escritorio de un nivel anterior no manda las columnas nuevas: se conserva lo que hay
+  /// aquí (o nada, si la fila es nueva) en lugar de rechazarlo o de borrarlo.
+  Future<CambioSincronizado> _completar(CambioSincronizado c) async {
+    final t = tablaDeEntidad(c.entidad);
+    final datos = c.datos;
+    if (t == null || datos == null) return c;
+    final faltan = t.nuevas.where((x) => !datos.containsKey(x.nombre)).toList();
+    if (faltan.isEmpty) return c;
+    final local = await _local(t, c.registro);
+    final aqui = local == null || local.eliminado ? null : await leer(t, local.clave);
+    return CambioSincronizado.desdeJson({
+      ...c.aJson(),
+      'datos': {...datos, for (final x in faltan) x.nombre: aqui?[x.nombre]},
+    });
+  }
+
+  /// Con la misma revisión, el contenido solo puede diferir en las columnas que este teléfono
+  /// (o el escritorio) aún no conocía cuando se compartió. Se toma lo del escritorio; lo que
+  /// solo está aquí se conserva y se le ofrece. Devuelve si cambió algo.
+  Future<bool> _ponerLoNuevo(String pc, CambioSincronizado c) async {
+    final t = tablaDeEntidad(c.entidad);
+    final datos = c.datos;
+    if (t == null || datos == null || t.nuevas.isEmpty) return false;
+    final local = await _local(t, c.registro);
+    if (local == null || local.eliminado) return false;
+    final aqui = (await leer(t, local.clave))!;
+    final nuevas = {for (final x in t.nuevas) x.nombre};
+    if (datos.keys.any((k) => !nuevas.contains(k) && datos[k] != aqui[k])) return false;
+    final distintas = nuevas.where((k) => datos[k] != aqui[k]).toList();
+    if (distintas.isEmpty) return false;
+    final soloAqui = distintas.where((k) => datos[k] == null).toList();
+    if (soloAqui.length < distintas.length) {
+      final junto = CambioSincronizado.desdeJson({
+        ...c.aJson(),
+        'datos': {...datos, for (final k in soloAqui) k: aqui[k]},
+      });
+      await _escribir(pc, junto, c.base + 1, null);
+    }
+    if (soloAqui.isNotEmpty) await _ofrecer(t.entidad.codigo, c.registro, c.base + 1);
+    return true;
+  }
+
+  static const _claveNivel = 'sync.pc.nivel';
+
+  /// El nivel del contrato acordado con el escritorio [pc] y si está a medias la relectura
+  /// que toca al subirlo. Sin acuerdo previo es el 1, el de la 1.0.0.
+  Future<({int nivel, bool subiendo})> nivelCon(String pc) async {
+    final partes = (await _db.readUiPreference(_claveNivel))?.split(':') ?? const [];
+    if (partes.length != 3 || partes.first != pc) return (nivel: 1, subiendo: false);
+    return (nivel: int.tryParse(partes[1]) ?? 1, subiendo: partes[2] == '1');
+  }
+
+  /// Anota el [nivel]. Con [releer], vuelve al principio del diario del escritorio para
+  /// recibir lo que este teléfono se había saltado; un corte a medias la continúa después.
+  Future<void> acordarNivel(String pc, int nivel, {required bool releer}) => _escritura(() async {
+    await _ejecutar(
+      'INSERT INTO ui_preferences (pref_key, pref_value) VALUES (?, ?) '
+      'ON CONFLICT (pref_key) DO UPDATE SET pref_value = excluded.pref_value',
+      [_claveNivel, '$pc:$nivel:${releer ? 1 : 0}'],
+    );
+    if (releer) await _ejecutar('UPDATE sc_sync_pares SET cursor = 0 WHERE nodo = ?', [pc]);
+  });
+
+  /// Si este teléfono ya ha hablado antes con ese escritorio.
+  Future<bool> conoce(String pc) async =>
+      (await _filas('SELECT 1 FROM sc_sync_pares WHERE nodo = ?', [pc])).isNotEmpty;
 
   /// En una relectura, el escritorio nombra un registro con una revisión que aquí ya se
   /// conocía o era posterior: volvió a una copia. Si el contenido coincide se toma su

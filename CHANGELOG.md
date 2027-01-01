@@ -3,6 +3,31 @@
 All notable changes to NB Capital Mobile are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-31
+
+### Added
+
+- **Your future:** a line that shows where your money goes if everything stays the same, starting from what you really
+  have, earn and spend. Drag a decision onto the line (a home, a car, a new job, a baby, a break, an extra payment),
+  change its figures while you read where it leads, and compare two plans. "60 days" shows the tightest day ahead.
+- **The money river:** what comes in runs down the screen and splits; the width is the amount. Play the year month by
+  month or tap a branch to see where it went.
+- **Month close:** six short steps, each one solved right there. It blocks nothing and has no streaks or scores.
+- **The Counter**, for people who sell: catalog with photos, sales in two taps with change worked out, credit through
+  The Notebook, stock, what each item earns, the daily till and receipts with your name and logo to share as an image,
+  PDF or text. It is not electronic invoicing.
+- Your year in money as a story you can share as an image, with amounts off until you turn them on.
+- Hide every amount in the app with one tap, home screen widgets included.
+- Goals with your own photo or one of eight illustrations that fill with color as you save.
+- When you have a catalog, the + screen has a shortcut to sell.
+- Today shows whether your money lasts the next sixty days and the month still to close.
+
+### Changed
+
+- Everything new syncs with NB Capital for desktop 1.1.0. With a 1.0.0 desktop, each side keeps what the other does
+  not know.
+- A possible duplicate charge you already reviewed does not come back.
+
 ## [1.0.0] - 2026-12-31
 
 First public release.

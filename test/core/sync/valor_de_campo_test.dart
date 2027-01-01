@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:nb_capital/core/sync/campos_sincronizacion.dart';
@@ -28,7 +30,30 @@ void main() {
     expect(valorDeCampo('last_four', '9034', 'en'), '9034');
   });
 
-  test('la hora es la de quien lo anotó, no la universal', () {
-    expect(valorDeCampo('closed_at', '2026-10-26T13:30:00.000 -05:00', 'es'), contains('13:30'));
+  test('todo lo que se sincroniza tiene un nombre que se entiende', () {
+    final String esquema = File('lib/core/sync/esquema_compartido.dart').readAsStringSync();
+    Set<String> de(String clave) => <String>{
+      for (final RegExpMatch m in RegExp('"$clave": "(\\w+)"').allMatches(esquema)) m.group(1)!,
+    };
+    final String otro = rotuloDeCampo('no_existe', 'es');
+    expect(de('entidad').length, greaterThan(30));
+    for (final String e in de('entidad')) {
+      expect(rotuloDeEntidad(e, 'es'), isNot(otro), reason: e);
+    }
+    for (final String c in de('nombre').where((String c) => !esCampoTecnico(c))) {
+      expect(rotuloDeCampo(c, 'es'), isNot(otro), reason: c);
+    }
+  });
+
+  test('las experiencias se leen con palabras: decisiones, ventas, meses y fotos', () {
+    expect(valorDeCampo('kind', 'purchase', 'es'), isNot('purchase'));
+    expect(valorDeCampo('template', 'car', 'en'), isNot('car'));
+    expect(valorDeCampo('method', 'credit', 'es'), 'Fiado');
+    expect(valorDeCampo('starts_on', '2027-04', 'es'), contains('2027'));
+    expect(valorDeCampo('starts_on', '2027-04', 'es'), contains('abril'));
+    expect(valorDeCampo('steps', 'summary,next', 'es'), isNot(contains('summary')));
+    expect(valorDeCampo('photo', 'data:image/png;base64,AAAA', 'es'), 'Sí');
+    expect(valorDeCampo('sold_at', '2026-10-26T13:30:00.000 -05:00', 'es'), contains('13:30'));
+    expect(valorDeCampo('enabled', 1, 'es'), 'Sí');
   });
 }

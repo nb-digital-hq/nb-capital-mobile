@@ -2,6 +2,10 @@ import 'dart:convert';
 
 /// Protocolo propio de NB Capital. No autoriza conexiones ni aplica datos al dominio.
 const versionSincronizacion = 1;
+
+/// Nivel del contrato que conoce este teléfono: sube cuando se añaden tablas o columnas. El
+/// sobre no cambia. La 1.0.0 es el 1.
+const nivelDelContrato = 2;
 const maxCambiosPorLote = 200;
 const maxBytesPorRegistro = 64 * 1024;
 const maxRevisionCompartida = 9007199254740991;
@@ -90,7 +94,17 @@ enum EntidadSincronizada {
   suscripcion('suscripcion'),
   producto('producto'),
   precio('precio'),
-  tasa('tasa');
+  tasa('tasa'),
+  decisionFutura('decision_futura'),
+  supuestosFuturo('supuestos_futuro'),
+  cierreMes('cierre_mes'),
+  avisoRevisado('aviso_revisado'),
+  negocio('negocio'),
+  articulo('articulo'),
+  entradaMercancia('entrada_mercancia'),
+  venta('venta'),
+  articuloVendido('articulo_vendido'),
+  cajaDia('caja_dia');
 
   const EntidadSincronizada(this.codigo);
   final String codigo;

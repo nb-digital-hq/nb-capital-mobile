@@ -7,6 +7,7 @@ import 'activos.dart';
 import 'agenda.dart';
 import 'base.dart';
 import 'bolsillos.dart';
+import 'cierre.dart';
 import 'cuaderno.dart';
 import 'cuentas.dart';
 import 'deudas.dart';
@@ -251,6 +252,38 @@ extension Panel on AppDatabase {
   Future<List<Hallazgo>> hallazgos() async {
     final DateTime h = hoy();
     final String hace90 = clave(masDias(h, -90));
+    // Los que la persona ya dio por buenos en el cierre del mes no vuelven a salir.
+    final Set<String> vistos = await avisosRevisados();
+    final List<Duplicado> repetidos = <Duplicado>[
+      for (final QueryRow r in await consulta(
+        '''SELECT a.id AS uno, b.id AS otro, coalesce(a.merchant, a.description) AS comercio,
+              a.amount_minor AS monto, a.currency AS moneda, b.occurred_on AS fecha,
+              a.occurred_on AS fecha_uno, coalesce(b.merchant, b.description) AS nombre_dos
+           FROM transactions a JOIN transactions b
+             ON b.id > a.id AND b.account_id = a.account_id AND b.amount_minor = a.amount_minor
+            AND b.kind = 'expense' AND a.kind = 'expense'
+            AND lower(coalesce(b.merchant, b.description)) = lower(coalesce(a.merchant, a.description))
+            AND julianday(b.occurred_on) - julianday(a.occurred_on) BETWEEN 0 AND 3
+           WHERE a.occurred_on >= ? ORDER BY b.occurred_on DESC LIMIT 200''',
+        <Object?>[hace90],
+      ))
+        if (!vistos.contains(
+          huellaDeRepetido(
+            r.read<String>('fecha_uno'),
+            r.read<String>('fecha'),
+            r.read<int>('monto'),
+            r.read<String>('moneda'),
+            r.read<String>('nombre_dos'),
+          ),
+        ))
+          Duplicado(
+            <int>[r.read<int>('uno'), r.read<int>('otro')],
+            r.read<String>('comercio'),
+            r.read<int>('monto'),
+            r.read<String>('moneda'),
+            r.read<String>('fecha'),
+          ),
+    ];
     return <Hallazgo>[
       // Seis veces o más en 90 días, cada una por debajo de 1/50 del gasto medio mensual en
       // esa misma moneda (150 = 3 meses × 50).
@@ -272,24 +305,7 @@ extension Panel on AppDatabase {
           r.read<int>('suma') * 365 ~/ 90,
           r.read<String>('moneda'),
         ),
-      for (final QueryRow r in await consulta(
-        '''SELECT a.id AS uno, b.id AS otro, coalesce(a.merchant, a.description) AS comercio,
-              a.amount_minor AS monto, a.currency AS moneda, b.occurred_on AS fecha
-           FROM transactions a JOIN transactions b
-             ON b.id > a.id AND b.account_id = a.account_id AND b.amount_minor = a.amount_minor
-            AND b.kind = 'expense' AND a.kind = 'expense'
-            AND lower(coalesce(b.merchant, b.description)) = lower(coalesce(a.merchant, a.description))
-            AND julianday(b.occurred_on) - julianday(a.occurred_on) BETWEEN 0 AND 3
-           WHERE a.occurred_on >= ? ORDER BY b.occurred_on DESC LIMIT 10''',
-        <Object?>[hace90],
-      ))
-        Duplicado(
-          <int>[r.read<int>('uno'), r.read<int>('otro')],
-          r.read<String>('comercio'),
-          r.read<int>('monto'),
-          r.read<String>('moneda'),
-          r.read<String>('fecha'),
-        ),
+      ...repetidos.take(10),
       ...await _inflacion(h),
     ];
   }

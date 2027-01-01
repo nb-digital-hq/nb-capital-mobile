@@ -7,6 +7,7 @@ import 'core/constants/app_constants.dart';
 import 'core/l10n/delegados.dart';
 import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/idioma.dart';
+import 'core/privacidad.dart';
 import 'features/bloqueo/bloqueo.dart';
 import 'shared/theme/sc_estilo.dart';
 import 'shared/theme/sc_theme.dart';
@@ -72,7 +73,9 @@ class NbCapitalApp extends ConsumerWidget {
           // las horas de la tarde porque no mostraba AM/PM.
           builder: (BuildContext context, Widget? child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-            child: GuardiaDeBloqueo(child: child ?? const SizedBox.shrink()),
+            child: GuardiaDeBloqueo(
+              child: RedibujarConElOjo(child: child ?? const SizedBox.shrink()),
+            ),
           ),
         );
       },

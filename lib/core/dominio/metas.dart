@@ -7,7 +7,20 @@ import 'base.dart';
 import 'dinero.dart';
 import 'error.dart';
 import 'fechas.dart';
+import 'mostrador.dart';
 import 'tasas.dart';
+
+/// Las ilustraciones que saben dibujar las dos aplicaciones.
+const List<String> escenasDeMeta = <String>[
+  'travel',
+  'home',
+  'car',
+  'study',
+  'tech',
+  'family',
+  'rainy',
+  'business',
+];
 
 class MetaConAvance {
   const MetaConAvance({
@@ -86,6 +99,8 @@ extension Metas on AppDatabase {
     String? historia,
     String? fechaLimite,
     int? bolsillo,
+    String? foto,
+    String? escena,
     int? id,
   }) async {
     exigirNombre(Value<String>(titulo), 80);
@@ -94,7 +109,9 @@ extension Metas on AppDatabase {
       monedaValida(moneda) &&
           (historia == null || historia.runes.length <= 4000) &&
           (fechaLimite == null || deClave(fechaLimite) != null) &&
-          (ritmo == 'weekly' || ritmo == 'monthly'),
+          (ritmo == 'weekly' || ritmo == 'monthly') &&
+          imagenPequenaOk(foto) &&
+          (escena == null || escenasDeMeta.contains(escena)),
     );
     // En el tablero del escritorio se colocan en rejilla por su centro; allí se arrastran.
     final int n = id == null ? await entero('SELECT count(*) FROM goals') : 0;
@@ -108,6 +125,8 @@ extension Metas on AppDatabase {
         deadlineOn: Value(fechaLimite),
         pocketId: Value(bolsillo),
         cadence: Value(ritmo),
+        photo: Value(foto),
+        scene: Value(escena),
         boardX: id == null ? Value((n % 3) * 0.33 + 0.17) : const Value.absent(),
         boardY: id == null ? Value((n ~/ 3 % 2) * 0.5 + 0.24) : const Value.absent(),
       ),

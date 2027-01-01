@@ -11,9 +11,12 @@ import '../../core/dominio/bolsillos.dart';
 import '../../core/dominio/deseos.dart';
 import '../../core/dominio/dinero.dart';
 import '../../core/dominio/metas.dart';
+import '../../core/dominio/mostrador.dart';
 import '../../core/l10n/l10n.dart';
+import '../../shared/capital/escena_meta.dart';
 import '../../shared/capital/fechas_texto.dart';
 import '../../shared/capital/formulario.dart';
+import '../../shared/capital/imagen_pequena.dart';
 import '../../shared/capital/piezas.dart';
 import '../../shared/theme/sc_colors.dart';
 import '../../shared/theme/sc_tokens.dart';
@@ -118,7 +121,11 @@ class _Meta extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (foto != null && File(foto).existsSync())
+          if (f.photo case final String x when imagenPequenaOk(x))
+            SizedBox(height: 150, child: FotoPequena(x))
+          else if (f.scene case final String x)
+            SizedBox(height: 150, child: EscenaMeta(x, avance: lograda ? 1 : m.avance))
+          else if (foto != null && File(foto).existsSync())
             Image.file(File(foto), height: 150, fit: BoxFit.cover, cacheWidth: 1080),
           Padding(
             padding: const EdgeInsets.all(18),
@@ -170,7 +177,7 @@ class _Meta extends ConsumerWidget {
                 else if (!lograda && aportar != null && aportar > 0)
                   Nota(
                     tc.metas.aporte(
-                      dinero(aportar, f.currency),
+                      dinero(estimado(aportar), f.currency),
                       tc.metas.ritmoTexto[f.cadence] ?? '',
                     ),
                     icono: Icons.trending_up_rounded,
@@ -244,7 +251,7 @@ Future<bool> _formMeta(
   String titulo = meta?.title ?? '', historia = meta?.story ?? '';
   String moneda = meta?.currency ?? monedaPrincipal, ritmo = meta?.cadence ?? 'monthly';
   int? objetivo = meta?.targetMinor, bolsillo = meta?.pocketId;
-  String? limite = meta?.deadlineOn;
+  String? limite = meta?.deadlineOn, foto = meta?.photo, escena = meta?.scene;
   return mostrarFormulario(
     context,
     titulo: meta == null ? tc.metas.nueva : tc.metas.editar,
@@ -288,6 +295,14 @@ Future<bool> _formMeta(
         lineas: 4,
         alCambiar: (String v) => historia = v,
       ),
+      CampoFoto(
+        etiqueta: context.tx.metas.foto,
+        valor: foto,
+        icono: Icons.image_outlined,
+        alCambiar: (String? v) => cambiar(() => foto = v),
+      ),
+      if (foto == null)
+        CampoEscena(valor: escena, alElegir: (String? v) => cambiar(() => escena = v)),
     ],
     alGuardar: () => db.guardarMeta(
       titulo: titulo,
@@ -297,6 +312,8 @@ Future<bool> _formMeta(
       historia: historia,
       fechaLimite: limite,
       bolsillo: bolsillo,
+      foto: foto,
+      escena: escena,
       id: meta?.id,
     ),
     avisoEliminar: context.l10n.capBorrarConfirmar(meta?.title ?? ''),

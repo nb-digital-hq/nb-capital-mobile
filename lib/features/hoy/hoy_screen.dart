@@ -11,12 +11,16 @@ import '../../core/clock/clock.dart';
 import '../../core/database/app_database.dart';
 import '../../core/datos.dart';
 import '../../core/dominio/agenda.dart';
+import '../../core/dominio/cierre.dart';
 import '../../core/dominio/dinero.dart';
 import '../../core/dominio/fechas.dart';
+import '../../core/dominio/futuro.dart';
 import '../../core/dominio/movimientos.dart';
 import '../../core/dominio/panel.dart';
+import '../../core/dominio/partida_futuro.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/navegacion/persistencia.dart';
+import '../../core/privacidad.dart';
 import '../../shared/capital/fechas_texto.dart';
 import '../../shared/capital/graficos.dart';
 import '../../shared/capital/iconos.dart';
@@ -32,6 +36,7 @@ import '../../shared/widgets/section_head.dart';
 import '../../shared/widgets/sheet.dart';
 import '../../shared/widgets/tarjeta_base.dart';
 import '../../shared/widgets/top_bar.dart';
+import '../futuro/cerca_futuro.dart';
 import '../movimientos/filtro.dart';
 
 /// Hoy: cuánto tienes, cómo va el mes, qué viene y lo que conviene mirar.
@@ -78,6 +83,69 @@ class HoyScreen extends ConsumerWidget {
   }
 }
 
+/// Ocultar o mostrar todos los montos de la app.
+class _Ojo extends ConsumerWidget {
+  const _Ojo();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bool ocultos = ref.watch(montosOcultosProvider);
+    return Semantics(
+      toggled: ocultos,
+      child: IconButton(
+        icon: Icon(
+          ocultos ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+          size: 22,
+          color: context.sc.text2,
+        ),
+        tooltip: ocultos ? context.l10n.capMostrarMontos : context.l10n.capOcultarMontos,
+        onPressed: () => unawaited(ref.read(montosOcultosProvider.notifier).alternar()),
+      ),
+    );
+  }
+}
+
+/// Lo que las experiencias tienen que decir hoy: si alcanza y si hay un mes por cerrar.
+class _Adelante extends ConsumerWidget {
+  const _Adelante();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final TextosExperiencias tx = context.tx;
+    final ScColors c = context.sc;
+    final PartidaFuturo? p = ref.watch(partidaProvider).value;
+    final Cierre? mes = ref.watch(cierreProvider(null)).value;
+    final Cerca? d = p == null || p.mesesVistos == 0 ? null : cercaDe(p, tx);
+    final List<Widget> filas = <Widget>[
+      if (d != null)
+        FilaDinero(
+          icono: d.corto == null ? Icons.check_rounded : Icons.warning_amber_rounded,
+          tono: d.corto == null ? c.success : c.danger,
+          titulo: d.corto == null
+              ? tx.futuro.cerca.alcanza
+              : tx.futuro.cerca.corto(
+                  context.diaDeLaSemana(d.corto!.fecha),
+                  dinero(estimado(-d.corto!.saldo), p!.moneda),
+                ),
+          detalle: tx.futuro.cerca.masJusto(
+            context.diaDeLaSemana(d.minimo.fecha),
+            dinero(estimado(d.minimo.saldo), p!.moneda),
+          ),
+          alTocar: () => context.abrirModulo('futuro', vista: 'cerca'),
+        ),
+      if (mes != null && !mes.cerrado && (mes.ingresos > 0 || mes.gastos > 0))
+        FilaDinero(
+          icono: Icons.event_available_rounded,
+          titulo: tx.cierre.titulo,
+          detalle:
+              '${context.mesLargo(mes.mes)} · ${tx.cierre.paso((mes.pasosHechos.length + 1).clamp(1, pasosDelCierre.length), pasosDelCierre.length)}',
+          alTocar: () => context.abrirModulo('cierre'),
+        ),
+    ];
+    return filas.isEmpty ? const SizedBox.shrink() : TarjetaFilas(filas: filas);
+  }
+}
+
 class _Panel extends ConsumerWidget {
   const _Panel(this.p, this.perfil);
 
@@ -97,6 +165,7 @@ class _Panel extends ConsumerWidget {
     final List<Widget> v = <Widget>[
       _Patrimonio(p),
       if (sinNada) const _Primero() else _EsteMes(p),
+      if (!sinNada) const _Adelante(),
       _Bolsillos(p, metaColchon: perfil?.emergencyMonthsGoal ?? 3),
       if (p.vencimientos.isNotEmpty || !sinNada) ...<Widget>[
         SectionHead(
@@ -157,8 +226,15 @@ class _Patrimonio extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Text(t.patrimonio, style: context.type.label.copyWith(color: c.text2)),
-          const SizedBox(height: 10),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(t.patrimonio, style: context.type.label.copyWith(color: c.text2)),
+              ),
+              const _Ojo(),
+            ],
+          ),
+          const SizedBox(height: 2),
           AutoFitText(dinero(p.patrimonio, p.moneda), style: context.type.metricXL),
           const SizedBox(height: ScSpace.l),
           BarraPartida(

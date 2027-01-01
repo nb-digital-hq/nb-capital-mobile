@@ -176,8 +176,11 @@ class _Inversion extends ConsumerWidget {
               tono: signo(i.noRealizada),
             ),
             Cifra(rotulo: t.costoTotal, valor: dinero(p.costo, f.currency)),
-            Cifra(rotulo: t.posicion, valor: unidades(p.cantidad)),
-            Cifra(rotulo: t.costoPromedio, valor: precioUnitario(p.costoPromedio, f.currency)),
+            Cifra(rotulo: t.posicion, valor: montosOcultos ? montoOculto : unidades(p.cantidad)),
+            Cifra(
+              rotulo: t.costoPromedio,
+              valor: montosOcultos ? montoOculto : precioUnitario(p.costoPromedio, f.currency),
+            ),
             if (p.realizada != 0)
               Cifra(
                 rotulo: t.realizada,
@@ -218,7 +221,7 @@ class _Inversion extends ConsumerWidget {
                   _FilaBorrable(
                     titulo: '${t.lados[o.side] ?? ''} · ${context.fechaCorta(o.occurredOn)}',
                     valor: o.side == 'buy' || o.side == 'sell'
-                        ? '${unidades(o.quantityE8)} × ${precioUnitario(o.priceE8, f.currency)}'
+                        ? '${montosOcultos ? montoOculto : unidades(o.quantityE8)} × ${precioUnitario(o.priceE8, f.currency)}'
                         : precioUnitario(o.priceE8, f.currency),
                     alBorrar: () => db.borrarOperacion(o.id),
                   ),

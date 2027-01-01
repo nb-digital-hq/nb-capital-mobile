@@ -83,6 +83,61 @@ class MasScreen extends ConsumerWidget {
       ('laboratorio', Icons.calculate_outlined, l10n.capModLaboratorio, l10n.capModLaboratorioSub),
     ];
 
+    final TextosExperiencias tx = context.tx;
+    final List<(String, IconData, String, String)> experiencias =
+        <(String, IconData, String, String)>[
+          ('futuro', Icons.timeline_rounded, tx.futuro.titulo, l10n.capFuturoSub),
+          ('rio', Icons.water_rounded, tx.rio.titulo, l10n.capRioSub),
+          ('cierre', Icons.event_available_rounded, tx.cierre.titulo, l10n.capCierreSub),
+          ('mostrador', Icons.storefront_outlined, tx.mostrador.titulo, l10n.capMostradorSub),
+        ];
+    Widget rejilla(List<(String, IconData, String, String)> v) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: ScSpace.gutter),
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints b) {
+          final int columnas = b.maxWidth > 640 ? 4 : 2;
+          final double losaAncho = (b.maxWidth - ScSpace.cardGap * (columnas - 1)) / columnas - 30;
+          // Si una palabra no cabe en su losa, los módulos pasan a filas.
+          if (v.any(
+            ((String, IconData, String, String) m) =>
+                anchoDePalabra(context, m.$3, rotulo) > losaAncho,
+          )) {
+            return TarjetaFilas(
+              margen: const EdgeInsets.only(bottom: ScSpace.cardGap),
+              filas: <Widget>[
+                for (final (String, IconData, String, String) m in v)
+                  FilaDinero(
+                    icono: m.$2,
+                    titulo: m.$3,
+                    detalle: m.$4,
+                    alTocar: () => context.abrirModulo(m.$1),
+                  ),
+              ],
+            );
+          }
+          return Column(
+            children: <Widget>[
+              for (int i = 0; i < v.length; i += columnas)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: ScSpace.cardGap),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        for (int j = i; j < i + columnas; j++) ...<Widget>[
+                          if (j > i) const SizedBox(width: ScSpace.cardGap),
+                          Expanded(child: j < v.length ? losa(v[j]) : const SizedBox()),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+
     return ScrollPersistido(
       clave: 'mas',
       builder: (BuildContext context, ScrollController control) => ListView(
@@ -99,53 +154,10 @@ class MasScreen extends ConsumerWidget {
               onPressed: () => unawaited(context.push<void>('/ajustes')),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: ScSpace.gutter),
-            child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints b) {
-                final int columnas = b.maxWidth > 640 ? 4 : 2;
-                final double losaAncho =
-                    (b.maxWidth - ScSpace.cardGap * (columnas - 1)) / columnas - 30;
-                // Si una palabra no cabe en su losa, los módulos pasan a filas.
-                if (v.any(
-                  ((String, IconData, String, String) m) =>
-                      anchoDePalabra(context, m.$3, rotulo) > losaAncho,
-                )) {
-                  return TarjetaFilas(
-                    margen: const EdgeInsets.only(bottom: ScSpace.cardGap),
-                    filas: <Widget>[
-                      for (final (String, IconData, String, String) m in v)
-                        FilaDinero(
-                          icono: m.$2,
-                          titulo: m.$3,
-                          detalle: m.$4,
-                          alTocar: () => context.abrirModulo(m.$1),
-                        ),
-                    ],
-                  );
-                }
-                return Column(
-                  children: <Widget>[
-                    for (int i = 0; i < v.length; i += columnas)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: ScSpace.cardGap),
-                        child: IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              for (int j = i; j < i + columnas; j++) ...<Widget>[
-                                if (j > i) const SizedBox(width: ScSpace.cardGap),
-                                Expanded(child: j < v.length ? losa(v[j]) : const SizedBox()),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                );
-              },
-            ),
-          ),
+          SectionHead(title: l10n.capExperiencias),
+          rejilla(experiencias),
+          SectionHead(title: l10n.capTuDinero),
+          rejilla(v),
           TarjetaFilas(
             filas: <Widget>[
               FilaDinero(

@@ -68,3 +68,18 @@ IconData iconoDeMovimiento(String tipo) => switch (tipo) {
   'adjustment' => Icons.tune_rounded,
   _ => Icons.north_east_rounded,
 };
+
+/// El icono de una decisión de «Tu futuro».
+IconData iconoDePlantilla(String id) => switch (id) {
+  'car' => Icons.directions_car_outlined,
+  'home' => Icons.home_outlined,
+  'job' => Icons.work_outline_rounded,
+  'pause' => Icons.pause_circle_outline_rounded,
+  'child' => Icons.child_friendly_outlined,
+  'study' => Icons.school_outlined,
+  'trip' => Icons.flight_takeoff_rounded,
+  'cut' => Icons.content_cut_rounded,
+  'prepay' => Icons.request_quote_outlined,
+  'buy' => Icons.shopping_cart_outlined,
+  _ => Icons.receipt_long_outlined,
+};

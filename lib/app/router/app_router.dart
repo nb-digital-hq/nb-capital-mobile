@@ -9,15 +9,18 @@ import '../../core/datos.dart';
 import '../../core/navegacion/enlace_suite.dart';
 import '../../features/ano/ano_screen.dart';
 import '../../features/bolsillos/bolsillos_screen.dart';
+import '../../features/cierre/cierre_screen.dart';
 import '../../features/cuaderno/cuaderno_screen.dart';
 import '../../features/cuentas/cuentas_screen.dart';
 import '../../features/deudas/deudas_screen.dart';
+import '../../features/futuro/futuro_screen.dart';
 import '../../features/grupos/grupos_screen.dart';
 import '../../features/hoy/hoy_screen.dart';
 import '../../features/inversiones/inversiones_screen.dart';
 import '../../features/laboratorio/laboratorio_screen.dart';
 import '../../features/mas/mas_screen.dart';
 import '../../features/metas/metas_screen.dart';
+import '../../features/mostrador/mostrador_screen.dart';
 import '../../features/movimientos/factura_screen.dart';
 import '../../features/movimientos/importar_screen.dart';
 import '../../features/movimientos/movimientos_screen.dart';
@@ -30,6 +33,7 @@ import '../../features/profile_goals/presentation/onboarding_screen.dart';
 import '../../features/profile_goals/presentation/perfil_yo_screen.dart';
 import '../../features/profile_goals/presentation/privacy_policy_screen.dart';
 import '../../features/profile_goals/presentation/temas_screen.dart';
+import '../../features/rio/rio_screen.dart';
 import '../../features/suscripciones/suscripciones_screen.dart';
 import '../../shared/capital/piezas.dart';
 import '../../shared/theme/sc_tokens.dart';
@@ -79,6 +83,10 @@ Widget _modulo(String nombre) => switch (nombre) {
   'grupos' => const GruposScreen(),
   'suscripciones' => const SuscripcionesScreen(),
   'laboratorio' => const LaboratorioScreen(),
+  'futuro' => const FuturoScreen(),
+  'rio' => const RioScreen(),
+  'cierre' => const CierreScreen(),
+  'mostrador' => const MostradorScreen(),
   _ => const AnoScreen(),
 };
 

@@ -15,6 +15,7 @@ import '../../core/dominio/cuentas.dart';
 import '../../core/dominio/dinero.dart';
 import '../../core/dominio/error.dart';
 import '../../core/dominio/fechas.dart';
+import '../../core/dominio/mostrador.dart';
 import '../../core/dominio/movimientos.dart';
 import '../../core/l10n/l10n.dart';
 import '../../shared/capital/fechas_texto.dart';
@@ -429,6 +430,14 @@ class _NuevoScreenState extends ConsumerState<NuevoScreen> {
                         onPressed: () => unawaited(_borrar()),
                       )
                     else if (widget.borrador == null) ...<Widget>[
+                      // Quien vende también lo anota desde el +: el catálogo queda a un toque.
+                      if (ref.watch(articulosProvider).value?.any((Articulo a) => !a.archivado) ??
+                          false)
+                        IconButton(
+                          tooltip: context.tx.mostrador.pestanas['vender'],
+                          icon: const Icon(Icons.storefront_outlined),
+                          onPressed: () => context.go('/mas/mostrador'),
+                        ),
                       IconButton(
                         tooltip: tc.movimientos.factura,
                         icon: const Icon(Icons.qr_code_scanner_rounded),

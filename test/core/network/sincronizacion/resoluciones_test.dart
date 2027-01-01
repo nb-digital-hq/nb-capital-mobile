@@ -32,6 +32,8 @@ class CanalSintetico implements CanalDeSincronizacion {
   final Future<List<String>> Function(List<String>) avisar;
   final llamadas = <String>[];
   @override
+  Future<int> nivel({required String nodo, required String credencial}) async => 1;
+  @override
   Future<List<String>> avisarResoluciones({
     required String nodo,
     required String credencial,

@@ -22,7 +22,7 @@ Capital en el PC, elige «Traer mis datos del PC» y escanea su código: sigues 
 | **Movimientos** | Todo lo que entró y salió, con búsqueda y filtros |
 | **+** | Anotar un gasto, un ingreso, una transferencia o un ajuste |
 | **Cuaderno** | Lo que te deben: préstamos y ventas a cuotas |
-| **Más** | Cuentas, bolsillos, metas, deudas, suscripciones, inversiones, grupos y laboratorio |
+| **Más** | Tu futuro, El río del dinero, El cierre del mes, El Mostrador, cuentas, bolsillos, metas, deudas, suscripciones, inversiones, grupos y laboratorio |
 
 ## Anotar
 
@@ -50,6 +50,34 @@ Deshacer.
 | **Gastos compartidos** | Quién pagó, a quién le toca y cómo quedar a mano |
 | **Laboratorio** | Calculadoras y tasas de cambio |
 | **Tu año en dinero** | El resumen de cada año |
+
+## Tu futuro
+
+La línea sigue tus últimos meses hacia delante. Mantén pulsada una decisión (comprar carro, cambiar de trabajo, un
+hijo…) y llévala al mes que quieras, o tócala para ponerla dentro de seis meses. Cada cifra que cambias mueve la línea.
+Puedes armar dos futuros y compararlos. «60 días» muestra el dinero día a día y cuál es el más justo. Es una estimación
+con tus datos, en dinero de hoy, no una promesa ni un consejo.
+
+## El río del dinero
+
+Lo que entra baja por la pantalla y se reparte; el ancho es el monto. «Ver el año mes a mes» lo pone en movimiento, y al
+tocar una rama se ve en qué lugares se fue.
+
+## El cierre del mes
+
+Seis pasos cortos: cómo te fue, movimientos sin categoría, posibles cobros repetidos, suscripciones que cambiaron de
+precio, bolsillos y lo que viene. Cada cosa se resuelve ahí mismo. Cerrar un mes no bloquea nada y se puede reabrir.
+
+## El Mostrador
+
+Para quien vende. Toca los artículos, cobra y comparte el recibo. Lo fiado queda en El Cuaderno. También cuenta las
+existencias, dice cuánto deja cada cosa y cuadra la caja del día. Con artículos puestos, la pantalla del **+** tiene un
+atajo para vender. No es facturación electrónica.
+
+## Ocultar los montos
+
+El ojo junto a tu patrimonio oculta todas las cifras de la app y de los widgets. Los precios de El Mostrador se siguen
+viendo, porque son los que enseñas a tus clientes.
 
 ## El Cuaderno
 

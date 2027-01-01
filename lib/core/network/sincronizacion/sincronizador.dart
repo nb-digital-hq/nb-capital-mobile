@@ -6,6 +6,8 @@ import 'validacion.dart';
 
 /// Superficie del cliente que usa el sincronizador; permite probarlo sin sockets.
 abstract interface class CanalDeSincronizacion {
+  /// El nivel del contrato que conoce el escritorio.
+  Future<int> nivel({required String nodo, required String credencial});
   Future<Map<String, Object?>> sincronizar({
     required String nodo,
     required String credencial,
@@ -22,6 +24,9 @@ abstract interface class CanalDeSincronizacion {
 class _CanalDelCliente implements CanalDeSincronizacion {
   _CanalDelCliente(this._cliente);
   final ClienteDeEscritorio _cliente;
+  @override
+  Future<int> nivel({required String nodo, required String credencial}) =>
+      _cliente.nivelDelContratoDelPc(nodo: nodo, credencial: credencial);
   @override
   Future<Map<String, Object?>> sincronizar({
     required String nodo,
@@ -102,71 +107,111 @@ class SincronizadorConPc {
     final pc = estado.pc;
     if (pc == null) throw const FalloDeEnlace('NOT_FOUND');
     final canal = _crearCanal(pc);
-    var enviados = 0;
-    var recibidos = 0;
     try {
       await _avisarResoluciones(canal, estado.nodo, pc.credencial);
-      Set<String>? conocidos;
-      if (await _motor.debeReleer(pc.nodo)) {
-        await _motor.empezarRelectura(pc.nodo);
-        conocidos = <String>{};
+      var total = (enviados: 0, recibidos: 0);
+      Future<void> vueltas(int nivel, {bool eco = false}) async {
+        final r = await _vueltas(canal, estado.nodo, pc, nivel, eco: eco);
+        total = (enviados: total.enviados + r.enviados, recibidos: total.recibidos + r.recibidos);
       }
-      var pospuestos = <CambioSincronizado>[];
-      for (var vuelta = 0; vuelta < 1000; vuelta++) {
-        final cursor = await _motor.cursor(pc.nodo);
-        final lote = conocidos == null ? await _motor.pendientes() : const <CambioSincronizado>[];
-        final respuesta = await canal.sincronizar(
-          nodo: estado.nodo,
-          credencial: pc.credencial,
-          peticion: {
-            'version': versionSincronizacion,
-            'epoca': cursor.epoca,
-            'cursor': cursor.cursor,
-            'lote': lote.isEmpty
-                ? null
-                : {
-                    'version': versionSincronizacion,
-                    'nodo': estado.nodo,
-                    'lote': identificadorAleatorio(),
-                    'cambios': [for (final c in lote) c.aJson()],
-                  },
-          },
-        );
-        final r = _leerRespuesta(respuesta);
-        await _motor.confirmar(lote, r.resultados);
-        enviados += r.resultados.where((x) => x.estado == 'aplicado').length;
-        if (r.reiniciar) {
-          await _motor.empezarRelectura(pc.nodo);
-          conocidos = <String>{};
-          pospuestos = [];
+
+      var acuerdo = await _motor.nivelCon(pc.nodo);
+      if (acuerdo.nivel < nivelDelContrato) {
+        final suyo = await canal.nivel(nodo: estado.nodo, credencial: pc.credencial);
+        final comun = suyo < nivelDelContrato ? suyo : nivelDelContrato;
+        if (comun > acuerdo.nivel) {
+          final releer = await _motor.conoce(pc.nodo);
+          // Lo pendiente sale antes con el nivel de siempre: así una edición de aquí no borra
+          // en el escritorio una columna que este teléfono todavía no ha recibido.
+          if (releer) await vueltas(acuerdo.nivel);
+          await _motor.acordarNivel(pc.nodo, comun, releer: releer);
+          acuerdo = (nivel: comun, subiendo: releer);
         }
-        conocidos?.addAll(r.cambios.map((c) => c.registro));
-        final aplicables = [...r.cambios, ...pospuestos];
-        pospuestos = [];
-        recibidos += await _motor.aplicar(
-          pc.nodo,
-          aplicables,
-          conocidos: conocidos,
-          pospuestos: pospuestos,
-        );
-        await _motor.guardarCursor(pc.nodo, r.epoca, r.cursor, _ahora().toIso8601String());
-        if (conocidos != null) {
-          if (r.mas) continue;
-          await _motor.terminarRelectura(conocidos);
-          conocidos = null;
-          continue;
-        }
-        if (lote.isEmpty && !r.mas) break;
+      }
+      await vueltas(acuerdo.nivel, eco: acuerdo.subiendo);
+      if (acuerdo.subiendo) {
+        await _motor.acordarNivel(pc.nodo, acuerdo.nivel, releer: false);
       }
       final resumen = await _motor.resumen();
       return ResumenDeSincronizacion(
-        enviados: enviados,
-        recibidos: recibidos,
+        enviados: total.enviados,
+        recibidos: total.recibidos,
         enRevision: resumen.enRevision,
       );
     } finally {
       canal.cerrar();
     }
+  }
+
+  /// Envía y recibe hasta que ninguno de los dos tenga nada más, en ese [nivel] del contrato.
+  /// Con [eco], el escritorio incluye también lo que escribió este teléfono.
+  Future<({int enviados, int recibidos})> _vueltas(
+    CanalDeSincronizacion canal,
+    String nodo,
+    PcEmparejado pc,
+    int nivel, {
+    required bool eco,
+  }) async {
+    var enviados = 0;
+    var recibidos = 0;
+    Set<String>? conocidos;
+    if (await _motor.debeReleer(pc.nodo)) {
+      await _motor.empezarRelectura(pc.nodo);
+      conocidos = <String>{};
+    }
+    var pospuestos = <CambioSincronizado>[];
+    for (var vuelta = 0; vuelta < 1000; vuelta++) {
+      final cursor = await _motor.cursor(pc.nodo);
+      final lote = conocidos == null
+          ? await _motor.pendientes(nivel: nivel)
+          : const <CambioSincronizado>[];
+      final respuesta = await canal.sincronizar(
+        nodo: nodo,
+        credencial: pc.credencial,
+        peticion: {
+          'version': versionSincronizacion,
+          // Un escritorio de la 1.0.0 rechaza los campos que no conoce.
+          if (nivel > 1) 'contrato': nivel,
+          if (nivel > 1 && eco) 'eco': true,
+          'epoca': cursor.epoca,
+          'cursor': cursor.cursor,
+          'lote': lote.isEmpty
+              ? null
+              : {
+                  'version': versionSincronizacion,
+                  'nodo': nodo,
+                  'lote': identificadorAleatorio(),
+                  'cambios': [for (final c in lote) c.aJson()],
+                },
+        },
+      );
+      final r = _leerRespuesta(respuesta);
+      await _motor.confirmar(lote, r.resultados);
+      enviados += r.resultados.where((x) => x.estado == 'aplicado').length;
+      if (r.reiniciar) {
+        await _motor.empezarRelectura(pc.nodo);
+        conocidos = <String>{};
+        pospuestos = [];
+      }
+      conocidos?.addAll(r.cambios.map((c) => c.registro));
+      final aplicables = [...r.cambios, ...pospuestos];
+      pospuestos = [];
+      recibidos += await _motor.aplicar(
+        pc.nodo,
+        aplicables,
+        conocidos: conocidos,
+        pospuestos: pospuestos,
+      );
+      await _motor.guardarCursor(pc.nodo, r.epoca, r.cursor, _ahora().toIso8601String());
+      if (conocidos != null) {
+        if (r.mas) continue;
+        await _motor.terminarRelectura(conocidos);
+        conocidos = null;
+        continue;
+      }
+      if (lote.isEmpty && !r.mas) break;
+    }
+    return (enviados: enviados, recibidos: recibidos);
   }
 
   /// Lo que el teléfono resolvió a favor del escritorio se le comunica antes de pedir

@@ -1,7 +1,7 @@
 name: nb_capital
 description: "NB Capital Mobile: tu dinero en tu teléfono, sin nube ni telemetría (gastos, bolsillos, deudas, metas y El Cuaderno)."
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+2
 
 # La versión exacta de Flutter está en .fvmrc.
 environment:

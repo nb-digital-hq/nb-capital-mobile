@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/datos.dart';
 import '../core/l10n/idioma.dart';
+import '../core/privacidad.dart';
 import '../core/services/suite_service.dart';
 import '../features/bloqueo/bloqueo.dart';
 import '../features/profile_goals/application/avisos_service.dart';
@@ -39,6 +40,7 @@ class AppSyncCoordinator {
       ..invalidate(avisosProvider);
     await _ref.read(lenguajeControllerProvider.notifier).releer();
     await _ref.read(bloqueoProvider.notifier).releer();
+    await _ref.read(montosOcultosProvider.notifier).releer();
     await sync();
   }
 }

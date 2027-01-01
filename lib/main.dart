@@ -9,6 +9,7 @@ import 'core/dominio/perfil.dart';
 import 'core/l10n/idioma.dart';
 import 'core/l10n/l10n.dart';
 import 'core/navegacion/persistencia.dart';
+import 'core/privacidad.dart';
 import 'features/bloqueo/bloqueo.dart';
 import 'features/profile_goals/application/demo_seeder.dart';
 import 'features/profile_goals/application/enlace_pc.dart';
@@ -20,9 +21,9 @@ import 'shared/theme/theme_controller.dart';
 /// la documentación (solo si la base aún no tiene perfil).
 const bool _demo = bool.fromEnvironment('NB_DEMO');
 
-/// Tema, lenguaje, idioma y bloqueo guardados. Si la base no se deja leer se abre como
+/// Tema, lenguaje, idioma, bloqueo y montos ocultos guardados. Si la base no se deja leer se abre como
 /// de fábrica: la pantalla de carga nunca espera por esto.
-Future<(String?, String?, String?, bool)> _apariencia(AppDatabase db) async {
+Future<(String?, String?, String?, bool, bool)> _apariencia(AppDatabase db) async {
   try {
     final UserProfile? perfil = await db.perfil();
     return (
@@ -30,9 +31,10 @@ Future<(String?, String?, String?, bool)> _apariencia(AppDatabase db) async {
       await db.readUiPreference(kLenguajePrefKey),
       await db.readUiPreference(kIdiomaPrefKey),
       await db.readUiPreference(kBloqueoPrefKey) == '1',
+      await db.readUiPreference(kMontosOcultosPrefKey) == '1',
     );
   } on Object {
-    return (null, null, null, false);
+    return (null, null, null, false, false);
   }
 }
 
@@ -55,7 +57,8 @@ Future<void> main() async {
   // Los desplazamientos y la apariencia se leen antes de
   // pintar: la app abre ya con su tema, su lenguaje y su idioma.
   await MemoriaDeNavegacion.cargar(db);
-  final (String? tema, String? lenguaje, String? idioma, bool bloqueo) = await _apariencia(db);
+  final (String? tema, String? lenguaje, String? idioma, bool bloqueo, bool ocultos) =
+      await _apariencia(db);
   final ProviderContainer contenedor = ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWith((Ref ref) {
@@ -66,6 +69,7 @@ Future<void> main() async {
       lenguajeInicialProvider.overrideWithValue(ScLenguaje.desde(lenguaje)),
       idiomaInicialProvider.overrideWithValue(idiomaDeClave(idioma)),
       bloqueoInicialProvider.overrideWithValue(bloqueo),
+      montosOcultosInicialProvider.overrideWithValue(ocultos),
     ],
   );
   // La sincronización con el PC vinculado vive fuera del árbol de widgets:

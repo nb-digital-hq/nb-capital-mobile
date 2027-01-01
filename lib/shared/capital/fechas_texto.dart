@@ -42,6 +42,26 @@ extension FechasTexto on BuildContext {
   String mesCorto(String mes) =>
       _mayuscula(DateFormat.MMM(_idioma).format(deClave('$mes-01') ?? hoy()).replaceAll('.', ''));
 
+  /// `2026-12` → «diciembre de 2026», para dentro de una frase.
+  String mesYAno(String mes) =>
+      DateFormat.yMMMM(_idioma).format(deClave('${mes.substring(0, 7)}-01') ?? hoy());
+
+  /// «Arriendo, Luz y Agua».
+  String enumerar(List<String> v) {
+    final List<String> w = v.toSet().toList();
+    if (w.length < 2) return w.join();
+    final String y = switch (_idioma) {
+      'en' => 'and',
+      'pt' => 'e',
+      _ => RegExp('^h?i(?![aeou])', caseSensitive: false).hasMatch(w.last) ? 'e' : 'y',
+    };
+    return '${w.sublist(0, w.length - 1).join(', ')} $y ${w.last}';
+  }
+
+  /// «jueves, 14 de enero», para dentro de una frase.
+  String diaDeLaSemana(String clave) =>
+      DateFormat.MMMMEEEEd(_idioma).format(deClave(clave) ?? hoy());
+
   /// `2026-12` → «Diciembre».
   String mesLargo(String mes) =>
       _mayuscula(DateFormat.MMMM(_idioma).format(deClave('$mes-01') ?? hoy()));

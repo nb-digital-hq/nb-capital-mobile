@@ -43,6 +43,9 @@ y no puede mover dinero. Forma parte de la suite comunitaria de NB Digital, con 
 | **Deudas** | Bola de nieve o avalancha, y cuánto ahorra un pago extra |
 | **Suscripciones y mercado** | Próximos cobros, cobros repetidos que encuentra por ti y precios por tienda |
 | **Inversiones, grupos y laboratorio** | Portafolio, inmuebles y arriendos, gastos compartidos, calculadoras y tasas de cambio |
+| **Tu futuro** | Una línea con lo que tendrás y qué cambia si compras, cambias de trabajo o adelantas una deuda |
+| **El río y el cierre** | A dónde se fue el año, y seis pasos cortos para dejar cada mes en orden |
+| **El Mostrador** | Catálogo, ventas, fiado, existencias, caja del día y recibos con tu nombre |
 | **Tu PC** | Sincronización opcional con NB Capital de escritorio por tu red local, cifrada y sin nadie en medio |
 | **Personalización** | Los 100 temas de la suite, tres lenguajes de diseño, ícono de la app, avisos y widgets (Android) |
 | **Idiomas** | Español, inglés y portugués |
@@ -75,22 +78,33 @@ flowchart LR
 
 Más detalle en [docs/architecture](docs/architecture/README.md).
 
-## Capturas
+## Capturas y vídeo
 
-| Hoy | Anotar | Movimientos |
+[![Un recorrido por NB Capital Mobile](docs/assets/screenshots/es/demo-poster.webp)](docs/assets/video/nb-capital-mobile-demo-es.mp4)
+
+*Un recorrido corto por la app real con un perfil ficticio ([MP4](docs/assets/video/nb-capital-mobile-demo-es.mp4)).*
+
+| Hoy | Tu futuro | El río del dinero |
 |---|---|---|
-| ![Hoy](docs/assets/screenshots/es/today.webp) | ![Anotar](docs/assets/screenshots/es/add.webp) | ![Movimientos](docs/assets/screenshots/es/transactions.webp) |
+| ![Hoy](docs/assets/screenshots/es/today.webp) | ![Tu futuro](docs/assets/screenshots/es/future.webp) | ![El río del dinero](docs/assets/screenshots/es/river.webp) |
 
-| El Cuaderno | Bolsillos | Tarjetas |
+| El cierre del mes | El Mostrador | Ventas y márgenes |
 |---|---|---|
-| ![El Cuaderno](docs/assets/screenshots/es/notebook.webp) | ![Bolsillos](docs/assets/screenshots/es/envelopes.webp) | ![Tarjetas](docs/assets/screenshots/es/cards.webp) |
+| ![El cierre del mes](docs/assets/screenshots/es/close.webp) | ![El Mostrador](docs/assets/screenshots/es/counter.webp) | ![Ventas y márgenes](docs/assets/screenshots/es/sales.webp) |
 
-| Deudas | Metas | Tema de papel |
+| Anotar un gasto | Movimientos | El Cuaderno |
 |---|---|---|
-| ![Deudas](docs/assets/screenshots/es/debts.webp) | ![Metas](docs/assets/screenshots/es/goals.webp) | ![Tema de papel](docs/assets/screenshots/es/paper.webp) |
+| ![Anotar un gasto](docs/assets/screenshots/es/add.webp) | ![Movimientos](docs/assets/screenshots/es/transactions.webp) | ![El Cuaderno](docs/assets/screenshots/es/notebook.webp) |
 
-El perfil, las cuentas, los comercios y los clientes de estas imágenes son ficticios, creados por la edición de
-demostración de la app.
+| Bolsillos | Metas | Deudas |
+|---|---|---|
+| ![Bolsillos](docs/assets/screenshots/es/envelopes.webp) | ![Metas](docs/assets/screenshots/es/goals.webp) | ![Deudas](docs/assets/screenshots/es/debts.webp) |
+
+| Tarjetas | Tu año | Tema de papel |
+|---|---|---|
+| ![Tarjetas](docs/assets/screenshots/es/cards.webp) | ![Tu año](docs/assets/screenshots/es/year.webp) | ![Tema de papel](docs/assets/screenshots/es/paper.webp) |
+
+Los nombres y montos de estas imágenes se generaron para la demostración; no son de nadie.
 
 ## Instalación rápida
 
@@ -99,11 +113,11 @@ Descarga desde la página de publicaciones y verifica con `SHA256SUMS` y su firm
 
 | Dispositivo | Paquete |
 |---|---|
-| La mayoría de teléfonos Android (64 bits) | `NB-Capital-Mobile-1.0.0-arm64-v8a.apk` |
-| Teléfonos Android antiguos de 32 bits | `NB-Capital-Mobile-1.0.0-armeabi-v7a.apk` |
-| Emuladores Android, Chromebooks Intel/AMD | `NB-Capital-Mobile-1.0.0-x86_64.apk` |
-| Cualquier Android | `NB-Capital-Mobile-1.0.0-universal.apk` |
-| iPhone y iPad | `NB-Capital-Mobile-1.0.0-ios-unsigned.ipa` (**sin probar**) |
+| La mayoría de teléfonos Android (64 bits) | `NB-Capital-Mobile-1.1.0-arm64-v8a.apk` |
+| Teléfonos Android antiguos de 32 bits | `NB-Capital-Mobile-1.1.0-armeabi-v7a.apk` |
+| Emuladores Android, Chromebooks Intel/AMD | `NB-Capital-Mobile-1.1.0-x86_64.apk` |
+| Cualquier Android | `NB-Capital-Mobile-1.1.0-universal.apk` |
+| iPhone y iPad | `NB-Capital-Mobile-1.1.0-ios-unsigned.ipa` (**sin probar**) |
 
 Android 8.0 o posterior es la plataforma verificada. Como la app no viene de una tienda, Android avisa antes de
 instalarla. La edición de iOS se publica **sin probar en un dispositivo real** y sin firma de Apple: hay que firmarla

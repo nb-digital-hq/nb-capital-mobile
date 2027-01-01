@@ -113,7 +113,9 @@ class SuiteService {
             'uid': '${v.tipo.name}-${v.origen}-${v.fecha}',
             'app': app,
             'titulo': '${_textos().vencimientos[v.tipo.name]}: ${v.nombre}',
-            'descripcion': montos && v.monto != null ? dinero(v.monto, v.moneda!) : '',
+            'descripcion': montos && v.monto != null
+                ? dinero(v.monto, v.moneda!, siempre: true)
+                : '',
             'inicio': DateTime.parse('${v.fecha}T00:00:00Z').millisecondsSinceEpoch ~/ 1000,
             'fin': null,
             'dia_completo': true,

@@ -20,6 +20,10 @@ const Set<String> modulos = <String>{
   'suscripciones',
   'laboratorio',
   'ano',
+  'futuro',
+  'rio',
+  'cierre',
+  'mostrador',
 };
 
 const Map<String, String> _secciones = <String, String>{

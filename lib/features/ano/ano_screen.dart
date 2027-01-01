@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +15,7 @@ import '../../shared/theme/sc_colors.dart';
 import '../../shared/theme/sc_tokens.dart';
 import '../../shared/widgets/section_head.dart';
 import '../../shared/widgets/tarjeta_base.dart';
+import 'historia_ano.dart';
 
 /// Tu año en dinero, disponible en cualquier momento.
 class AnoScreen extends ConsumerStatefulWidget {
@@ -81,6 +84,15 @@ class _Resumen extends StatelessWidget {
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(ScSpace.gutter, ScSpace.xs, ScSpace.gutter, 0),
+          child: FilledButton.icon(
+            onPressed: () => unawaited(verHistoria(context, d)),
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+            icon: const Icon(Icons.auto_awesome_rounded, size: 20),
+            label: Text(context.tx.ano.ver),
+          ),
+        ),
         if (d.categorias.isNotEmpty) ...<Widget>[
           SectionHead(title: t.topCategorias),
           TarjetaFilas(
@@ -117,7 +129,7 @@ class _Resumen extends StatelessWidget {
                 if (d.mesMasAhorrador != null)
                   Cifra(rotulo: t.mesMasAhorrador, valor: context.mesLargo(d.mesMasAhorrador!)),
                 if (d.diaFavorito != null)
-                  Cifra(rotulo: t.diaFavorito, valor: t.diasSemana[d.diaFavorito!]),
+                  Cifra(rotulo: t.diaFavorito, valor: _mayuscula(t.diasSemana[d.diaFavorito!])),
                 Cifra(rotulo: t.intereses, valor: dinero(d.intereses, m)),
                 Cifra(rotulo: t.suscripciones, valor: dinero(d.suscripciones, m)),
               ]),
@@ -143,3 +155,5 @@ class _Resumen extends StatelessWidget {
     );
   }
 }
+
+String _mayuscula(String t) => t.isEmpty ? t : t[0].toUpperCase() + t.substring(1);

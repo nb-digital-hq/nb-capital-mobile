@@ -43,6 +43,9 @@ move money. It is part of the NB Digital community suite, under the Apache 2.0 l
 | **Debts** | Snowball or avalanche, and what an extra payment saves |
 | **Subscriptions and groceries** | Upcoming charges, repeated charges found for you and prices per shop |
 | **Investments, groups and lab** | Portfolio, property and rent, shared expenses, calculators and exchange rates |
+| **Your future** | A line with what you will have, and what changes if you buy, switch jobs or pay a debt early |
+| **The river and month close** | Where the year went, and six short steps to leave each month in order |
+| **The Counter** | Catalog, sales, credit, stock, the daily till and receipts with your name |
 | **Your computer** | Optional sync with NB Capital for desktop over your local network, encrypted, with nothing in between |
 | **Personalisation** | The 100 themes of the NB Digital suite, three design languages, app icons, reminders and home screen widgets (Android) |
 | **Languages** | English, Spanish and Portuguese |
@@ -74,21 +77,33 @@ flowchart LR
 
 More detail in [docs/architecture](docs/architecture/README.md) (Spanish).
 
-## Screenshots
+## Screenshots and video
 
-| Today | Add an expense | Transactions |
+[![A tour of NB Capital Mobile](docs/assets/screenshots/demo-poster.webp)](docs/assets/video/nb-capital-mobile-demo.mp4)
+
+*A short tour of the real app with a fictional profile ([MP4](docs/assets/video/nb-capital-mobile-demo.mp4)).*
+
+| Today | Your future | The money river |
 |---|---|---|
-| ![Today](docs/assets/screenshots/today.webp) | ![Add an expense](docs/assets/screenshots/add.webp) | ![Transactions](docs/assets/screenshots/transactions.webp) |
+| ![Today](docs/assets/screenshots/today.webp) | ![Your future](docs/assets/screenshots/future.webp) | ![The money river](docs/assets/screenshots/river.webp) |
 
-| The Notebook | Envelopes | Credit cards |
+| Month close | The Counter | Sales and margins |
 |---|---|---|
-| ![The Notebook](docs/assets/screenshots/notebook.webp) | ![Envelopes](docs/assets/screenshots/envelopes.webp) | ![Credit cards](docs/assets/screenshots/cards.webp) |
+| ![Month close](docs/assets/screenshots/close.webp) | ![The Counter](docs/assets/screenshots/counter.webp) | ![Sales and margins](docs/assets/screenshots/sales.webp) |
 
-| Debts | Goals | Paper theme |
+| Add an expense | Transactions | The Notebook |
 |---|---|---|
-| ![Debts](docs/assets/screenshots/debts.webp) | ![Goals](docs/assets/screenshots/goals.webp) | ![Paper theme](docs/assets/screenshots/paper.webp) |
+| ![Add an expense](docs/assets/screenshots/add.webp) | ![Transactions](docs/assets/screenshots/transactions.webp) | ![The Notebook](docs/assets/screenshots/notebook.webp) |
 
-The profile, accounts, shops and clients in these images are fictional, created by the app's demo edition.
+| Envelopes | Goals | Debts |
+|---|---|---|
+| ![Envelopes](docs/assets/screenshots/envelopes.webp) | ![Goals](docs/assets/screenshots/goals.webp) | ![Debts](docs/assets/screenshots/debts.webp) |
+
+| Credit cards | Your year | Paper theme |
+|---|---|---|
+| ![Credit cards](docs/assets/screenshots/cards.webp) | ![Your year](docs/assets/screenshots/year.webp) | ![Paper theme](docs/assets/screenshots/paper.webp) |
+
+The names and amounts in these images were generated for the demonstration; they belong to no one.
 
 ## Quick install
 
@@ -97,11 +112,11 @@ Download from the release page and verify against `SHA256SUMS` and its Ed25519 s
 
 | Device | Package |
 |---|---|
-| Most Android phones (64-bit) | `NB-Capital-Mobile-1.0.0-arm64-v8a.apk` |
-| Older 32-bit Android phones | `NB-Capital-Mobile-1.0.0-armeabi-v7a.apk` |
-| Android emulators, Intel/AMD Chromebooks | `NB-Capital-Mobile-1.0.0-x86_64.apk` |
-| Any Android device | `NB-Capital-Mobile-1.0.0-universal.apk` |
-| iPhone and iPad | `NB-Capital-Mobile-1.0.0-ios-unsigned.ipa` (**untested**) |
+| Most Android phones (64-bit) | `NB-Capital-Mobile-1.1.0-arm64-v8a.apk` |
+| Older 32-bit Android phones | `NB-Capital-Mobile-1.1.0-armeabi-v7a.apk` |
+| Android emulators, Intel/AMD Chromebooks | `NB-Capital-Mobile-1.1.0-x86_64.apk` |
+| Any Android device | `NB-Capital-Mobile-1.1.0-universal.apk` |
+| iPhone and iPad | `NB-Capital-Mobile-1.1.0-ios-unsigned.ipa` (**untested**) |
 
 Android 8.0 or later is the verified platform. Because the app does not come from a store, Android warns before
 installing it. The iOS build is published **untested on a real device** and without an Apple signature: you need to

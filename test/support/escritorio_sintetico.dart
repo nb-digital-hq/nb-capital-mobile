@@ -52,6 +52,12 @@ class EscritorioSintetico implements CanalDeSincronizacion {
   var peticiones = 0;
   var _seq = 0;
 
+  /// El nivel del contrato que conoce; el 1 es un escritorio de la 1.0.0.
+  int nivelPropio = nivelDelContrato;
+
+  @override
+  Future<int> nivel({required String nodo, required String credencial}) async => nivelPropio;
+
   /// Si se fija, la petición con ese número falla como un corte de red.
   int? cortarEnPeticion;
 
@@ -81,8 +87,28 @@ class EscritorioSintetico implements CanalDeSincronizacion {
     required Map<String, Object?> peticion,
   }) async {
     if (++peticiones == cortarEnPeticion) throw const FalloDeEnlace('NETWORK_FAILURE');
-    final conocida = peticion['epoca'];
-    final reiniciar = conocida != null && conocida != epoca;
+    final contrato = (peticion['contrato'] ?? 1) as int;
+    final eco = peticion['eco'] == true;
+    if (nivelPropio == 1 && peticion.length != 4) throw const FalloDeEnlace('INVALID_INPUT');
+    // Lo mismo que hace `dominio::recortar`: ese nivel no conoce tablas ni columnas nuevas.
+    bool conocida(FilaDelEscritorio f) =>
+        tablasCompartidas.firstWhere((t) => t.entidad.codigo == f.entidad).desde <= contrato;
+    Map<String, Object?>? recortar(FilaDelEscritorio f) {
+      final t = tablasCompartidas.firstWhere((t) => t.entidad.codigo == f.entidad);
+      final fuera = {
+        for (final c in t.columnas)
+          if (c.desde > contrato) c.nombre,
+      };
+      return f.datos == null
+          ? null
+          : {
+              for (final e in f.datos!.entries)
+                if (!fuera.contains(e.key)) e.key: e.value,
+            };
+    }
+
+    final suEpoca = peticion['epoca'];
+    final reiniciar = suEpoca != null && suEpoca != epoca;
     final resultados = <Map<String, Object?>>[];
     final lote = peticion['lote'] as Map<String, Object?>?;
     if (lote != null) {
@@ -102,7 +128,9 @@ class EscritorioSintetico implements CanalDeSincronizacion {
             poner(
               registro,
               c['entidad']! as String,
-              (c['datos'] as Map?)?.cast<String, Object?>(),
+              c['datos'] == null
+                  ? null
+                  : {...?filas[registro]?.datos, ...(c['datos']! as Map).cast<String, Object?>()},
               origen: nodo,
             );
             resultados.add({'id': c['id'], 'estado': 'aplicado', 'revision': revision + 1});
@@ -112,7 +140,7 @@ class EscritorioSintetico implements CanalDeSincronizacion {
     }
     final cursor = reiniciar ? 0 : peticion['cursor']! as int;
     final siguientes =
-        filas.entries.where((e) => e.value.seq > cursor && e.value.origen != nodo).toList()
+        filas.entries.where((e) => e.value.seq > cursor && (eco || e.value.origen != nodo)).toList()
           ..sort((a, b) => a.value.seq.compareTo(b.value.seq));
     final pagina = siguientes.take(limite).toList();
     return {
@@ -122,14 +150,15 @@ class EscritorioSintetico implements CanalDeSincronizacion {
       'resultados': resultados,
       'cambios': [
         for (final e in pagina)
-          {
-            'id': identificadorAleatorio(),
-            'registro': e.key,
-            'entidad': e.value.entidad,
-            'base': e.value.revision - 1,
-            'operacion': e.value.datos == null ? 'eliminar' : 'guardar',
-            'datos': e.value.datos,
-          },
+          if (conocida(e.value))
+            {
+              'id': identificadorAleatorio(),
+              'registro': e.key,
+              'entidad': e.value.entidad,
+              'base': e.value.revision - 1,
+              'operacion': e.value.datos == null ? 'eliminar' : 'guardar',
+              'datos': recortar(e.value),
+            },
       ],
       'cursor': pagina.isEmpty ? cursor : pagina.last.value.seq,
       'mas': siguientes.length > limite,

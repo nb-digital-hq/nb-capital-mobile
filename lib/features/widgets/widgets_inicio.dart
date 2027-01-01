@@ -12,6 +12,7 @@ import '../../core/dominio/panel.dart';
 import '../../core/l10n/idioma.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/platform/native_call.dart';
+import '../../core/privacidad.dart';
 import '../../shared/capital/fechas_texto.dart';
 import '../../shared/theme/sc_colors.dart';
 import '../../shared/theme/sc_theme.dart';
@@ -25,7 +26,8 @@ import '../../shared/theme/theme_controller.dart';
 enum WidgetDeInicio { mes, proximos }
 
 /// Lo que enseña cada widget, o `null` mientras se lee la base: mejor lo de antes que un cero
-/// de un instante. Con los avisos discretos, ninguna cifra sale a la pantalla de inicio.
+/// de un instante. Con los avisos discretos o los
+/// montos ocultos, ninguna cifra sale a la pantalla de inicio.
 final datosDeWidgetProvider = Provider.family<String?, WidgetDeInicio>((
   Ref ref,
   WidgetDeInicio cual,
@@ -34,7 +36,7 @@ final datosDeWidgetProvider = Provider.family<String?, WidgetDeInicio>((
   final TextosCapital tc = textosDe(ref.watch(localeActivoProvider).languageCode);
   final UserProfile? perfil = ref.watch(perfilProvider).value;
   if (perfil == null) return null;
-  final bool montos = !perfil.discreetNotifications;
+  final bool montos = !perfil.discreetNotifications && !ref.watch(montosOcultosProvider);
   switch (cual) {
     case WidgetDeInicio.mes:
       final ResumenPanel? p = ref.watch(panelProvider).value;

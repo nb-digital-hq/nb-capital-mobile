@@ -112,6 +112,25 @@ class ClienteDeEscritorio implements SondeadorDePc {
     }
   }
 
+  /// El nivel del contrato que conoce el escritorio. Uno de la 1.0.0 responde un solo campo.
+  Future<int> nivelDelContratoDelPc({required String nodo, required String credencial}) async {
+    if (!identificadorValido(nodo) || !credencialValida(credencial)) {
+      throw const FalloDeEnlace('INVALID_INPUT');
+    }
+    final json = await _peticion(
+      'GET',
+      '/v1/estado',
+      nodo: nodo,
+      token: credencial,
+      preguntarNivel: true,
+    );
+    final nivel = json['contrato'] ?? 1;
+    if (json['version'] != versionSincronizacion || nivel is! int || nivel < 1) {
+      throw const FalloDeEnlace('INVALID_INPUT');
+    }
+    return nivel;
+  }
+
   /// Envía cambios pendientes y recibe los del escritorio. El contenido sanitario
   /// viaja solo dentro de TLS fijado y nunca aparece en errores.
   Future<Map<String, Object?>> sincronizar({
@@ -171,6 +190,7 @@ class ClienteDeEscritorio implements SondeadorDePc {
     String? nodo,
     String? token,
     int limite = 4096,
+    bool preguntarNivel = false,
     Duration plazo = const Duration(seconds: 10),
   }) async {
     HttpClientRequest? solicitud;
@@ -185,6 +205,7 @@ class ClienteDeEscritorio implements SondeadorDePc {
       peticion.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
       if (token != null) peticion.headers.set(HttpHeaders.authorizationHeader, 'Bearer $token');
       if (nodo != null) peticion.headers.set('x-capital-nodo', nodo);
+      if (preguntarNivel) peticion.headers.set('x-capital-contrato', '$nivelDelContrato');
       if (datos != null) {
         final bytes = utf8.encode(jsonEncode(datos));
         if (bytes.length > limite) throw const FalloDeEnlace('INVALID_INPUT');
