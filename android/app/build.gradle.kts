@@ -1,0 +1,107 @@
+import java.util.Base64
+import java.util.Properties
+
+plugins {
+    id("com.android.application")
+    id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Firma de release: android/key.properties (fuera del repo) con
+// storeFile, storePassword, keyAlias y keyPassword. Sin ese archivo el release
+// se firma con la clave debug y Gradle lo advierte; nunca se publica así.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
+
+// Edición de tienda: `flutter build appbundle --dart-define=NB_STORE=true`. Flutter
+// pasa las definiciones a Gradle en base64; con NB_STORE=true el release fusiona
+// src/tienda/AndroidManifest.xml, que retira los permisos del actualizador directo.
+val edicionTienda: Boolean = (project.findProperty("dart-defines") as String?)
+    ?.split(",")
+    ?.any { String(Base64.getDecoder().decode(it)) == "NB_STORE=true" } == true
+
+android {
+    namespace = "com.nb.capital"
+    compileSdk = 36
+    ndkVersion = "28.2.13676358"
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        applicationId = "com.nb.capital"
+        minSdk = 26
+        targetSdk = 36
+        // Versión desde pubspec.yaml (version: X.Y.Z+N).
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
+    sourceSets {
+        getByName("release") {
+            if (edicionTienda) manifest.srcFile("src/tienda/AndroidManifest.xml")
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn("NB Capital: android/key.properties no existe; el release se firma con la clave debug.")
+                signingConfigs.getByName("debug")
+            }
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.17.0")
+    implementation("androidx.annotation:annotation:1.9.1")
+    implementation("androidx.activity:activity-ktx:1.13.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
+
+    testImplementation("junit:junit:4.13.2")
+}
+
+// Todos los APK de una versión llevan el mismo versionCode, 10000 + n. Por defecto
+// `flutter build apk --split-per-abi` numera abi * 1000 + n, y quien instaló el universal
+// no podría actualizar al de su arquitectura (INSTALL_FAILED_VERSION_DOWNGRADE).
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { it.versionCode.set(10000 + flutter.versionCode) }
+    }
+}

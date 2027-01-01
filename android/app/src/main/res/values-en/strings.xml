@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="canal_vencimientos">Due dates</string>
+    <string name="canal_vencimientos_detalle">Subscriptions, cards, debts, payments to collect and term deposits, at the time you choose.</string>
+    <string name="widget_mes">This month</string>
+    <string name="widget_mes_detalle">What you have spent and a button to add</string>
+    <string name="widget_proximos">Coming up</string>
+    <string name="widget_proximos_detalle">Your next payments and collections</string>
+    <string name="widget_nuevo">Add transaction</string>
+    <string name="widget_ej_mes">Open NB Capital and your month will show here</string>
+    <string name="widget_ej_proximos">Open NB Capital and your due dates will show here</string>
+</resources>

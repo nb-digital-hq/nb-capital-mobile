@@ -1,0 +1,51 @@
+[
+  {
+    "caso": "agua",
+    "nodo": "11111111111111111111111111111111",
+    "cambio": {
+      "id": "33333333333333333333333333333333",
+      "registro": "55555555555555555555555555555555",
+      "entidad": "movimiento",
+      "base": 0,
+      "operacion": "guardar",
+      "datos": {
+        "mililitros": 250,
+        "dia": "2026-01-01"
+      }
+    },
+    "sha256": "39918b644f745b8507ad0d276e47236758a161e4610281aa8ee00aa159ed944a"
+  },
+  {
+    "caso": "estructura_y_numeros",
+    "nodo": "11111111111111111111111111111111",
+    "cambio": {
+      "id": "33333333333333333333333333333333",
+      "registro": "55555555555555555555555555555555",
+      "entidad": "movimiento",
+      "base": 0,
+      "operacion": "guardar",
+      "datos": {
+        "texto": "niñez · alimentação",
+        "anidado": {
+          "": "BMP",
+          "𐀀": "fuera BMP"
+        },
+        "valores": [null, true, false, 0, -0.0, 1, 1.0, 0.1, 1e-307, 5e-324, 9007199254740991]
+      }
+    },
+    "sha256": "1682fb48726452c45bc6884a5fa243ae9a1bbccab2fba8083102de5fbd1093f5"
+  },
+  {
+    "caso": "borrado",
+    "nodo": "11111111111111111111111111111111",
+    "cambio": {
+      "id": "33333333333333333333333333333333",
+      "registro": "55555555555555555555555555555555",
+      "entidad": "movimiento",
+      "base": 4,
+      "operacion": "eliminar",
+      "datos": null
+    },
+    "sha256": "9478d5fc1ee71f120e3235b042fcd357da38246614b0bdb1acf2920cf52d3f9e"
+  }
+]

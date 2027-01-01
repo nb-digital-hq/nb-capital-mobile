@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Leer el código QR de una factura o de tu PC, y tomar la foto de un recibo o de tu perfil.";
+"NSPhotoLibraryUsageDescription" = "Elegir la foto de un recibo o de tu perfil.";
+"NSLocalNetworkUsageDescription" = "Conectar con NB Capital emparejado en tu red local, solo cuando habilitas la sincronización.";

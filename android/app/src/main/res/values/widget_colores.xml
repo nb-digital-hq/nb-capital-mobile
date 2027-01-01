@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bóveda Esmeralda, el tema predeterminado: solo la vista previa y lo que tarda la app en mandar el suyo. -->
+<resources>
+    <color name="widget_fondo">#131E18</color>
+    <color name="widget_alta">#324A3C</color>
+    <color name="widget_texto">#EDF5F0</color>
+    <color name="widget_texto2">#B7CABF</color>
+    <color name="widget_acento">#58C483</color>
+    <color name="widget_tinta">#0C130F</color>
+</resources>

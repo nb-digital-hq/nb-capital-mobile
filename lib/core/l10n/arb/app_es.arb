@@ -1,0 +1,483 @@
+{
+  "@@locale": "es",
+  "commonUndo": "Deshacer",
+  "commonClose": "Cerrar",
+  "commonCancel": "Cancelar",
+  "appPressBackToExit": "Pulsa atrás otra vez para salir",
+  "perfilTitle": "Perfil",
+  "perfilSettings": "Ajustes",
+  "perfilPhotoUpdated": "Foto de perfil actualizada",
+  "perfilPhotoError": "No se pudo cargar la imagen: {error}",
+  "@perfilPhotoError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "perfilEditarPerfil": "Editar perfil",
+  "settingsRestaurarRespaldoSqlite": "Restaurar copia de seguridad",
+  "settingsSeVerificaraLaIntegridadAtomica": "Comprobaremos que el archivo es una copia válida y reemplazará tus datos actuales. ¿Elegimos el archivo?",
+  "settingsElegirArchivo": "Elegir archivo",
+  "settingsAjustesDeLaAplicacion": "Ajustes",
+  "settingsPermisosDelSistema": "Permisos",
+  "settingsEvaluacionVivaParaPrevenirDesincronizaciones": "Se comprueban al volver a la app",
+  "settingsReevaluar": "Comprobar",
+  "settingsCamara": "Cámara",
+  "settingsNotificacionesLocales": "Notificaciones",
+  "settingsAlarmasExactas": "Alarmas exactas",
+  "settingsAbrirAjustesDelTelefono": "Abrir ajustes del teléfono",
+  "settingsPortabilidadYRespaldoLocal": "Tus datos",
+  "settingsTusDatosSon100Tuyos": "En tus equipos, nunca en la nube",
+  "settingsCopiaAtomicaSqliteVacuumInto": "Copia de seguridad",
+  "settingsGeneraUnaCopiaIntegraY": "Guarda una copia completa de tus datos para llevarla a otro teléfono, o recupera una anterior.",
+  "settingsExportarYCompartirSqlite": "Crear y compartir copia",
+  "settingsConcedido": "Concedido",
+  "settingsPermitir": "Permitir",
+  "settingsBaseDeDatosRestauradaCon": "Copia restaurada. Todo está al día.",
+  "settingsElArchivoSeleccionadoNoEs": "Ese archivo no es una copia de seguridad de NB Capital.",
+  "onbWelcomeTitle": "Bienvenido a NB Capital",
+  "settingsDynamicTheme": "Colores de tu fondo",
+  "perfilChangePhoto": "Cambiar foto de perfil",
+  "scanCameraDeniedTitle": "Sin acceso a la cámara",
+  "scanCameraErrorTitle": "La cámara no está disponible",
+  "scanOpenSettings": "Abrir Ajustes",
+  "commonAccept": "Aceptar",
+  "aboutTitle": "Acerca de",
+  "aboutVersion": "Versión {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionUnknown": "Versión —",
+  "aboutEcosystem": "Parte del ecosistema NB Digital · 100 % en tu teléfono",
+  "aboutTileTitle": "Acerca de y actualizaciones",
+  "aboutTileHint": "Versión instalada y versiones nuevas desde el servidor de versiones",
+  "appIconTitle": "Ícono de la app",
+  "appIconSubtitle": "El logo en el color de cada tema. Se aplica al salir de la app.",
+  "appIconTileHint": "Elige el color del logo en tu pantalla de inicio",
+  "appIconDefault": "Original",
+  "appIconSaved": "Ícono «{name}» guardado: lo verás al salir de la app.",
+  "@appIconSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTitle": "Actualizaciones",
+  "updateSubtitle": "Las versiones nuevas se publican en el servidor de versiones. NB Capital solo consulta cuando tú lo pides.",
+  "updateCheck": "Buscar actualizaciones",
+  "updateChecking": "Buscando…",
+  "updateUpToDate": "NB Capital está al día.",
+  "updateAvailable": "Hay una versión nueva: {version}.",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateInstall": "Instalar versión {version}",
+  "@updateInstall": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloading": "Descargando {percent} %",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateConfirm": "Confirma la instalación para terminar.",
+  "updateNeedsPermission": "Permite a NB Capital instalar apps y vuelve a tocar «Instalar».",
+  "updateNoReleases": "Todavía no hay versiones publicadas que este teléfono pueda ver.",
+  "updateRateLimited": "El servidor de versiones limitó las consultas. Inténtalo en unos minutos.",
+  "updateNoConnection": "No se pudo consultar el servidor de versiones. Revisa tu conexión a internet.",
+  "updateNoApk": "Esta versión no trae un instalador para tu teléfono.",
+  "updateDownloadFailed": "La descarga falló. Inténtalo de nuevo.",
+  "updateDownloadIncomplete": "La descarga llegó incompleta. Inténtalo de nuevo.",
+  "updateChecksumMismatch": "El archivo descargado no coincide con el publicado y se descartó.",
+  "updateInstallFailed": "El sistema no pudo iniciar la instalación.",
+  "updateWhatsNew": "Novedades",
+  "updateOpenGithub": "Abrir página de versiones",
+  "updatePrivacyNote": "Buscar actualizaciones solo envía al servidor de versiones la petición de la última versión: ningún dato tuyo sale del teléfono. El sistema solo instala versiones firmadas con la misma llave que la app.",
+  "themeSamsungDarkName": "Esmeralda Nocturna",
+  "themeSamsungDarkDesc": "Fondo carbón satinado, tarjetas limpias y acento esmeralda radiante.",
+  "themeSamsungLightName": "Jardín de Jade",
+  "themeSamsungLightDesc": "Blanco clínico mate, tarjetas suaves y frescura visual de día.",
+  "themeSalviaLinoName": "Salvia y Lino",
+  "themeSalviaLinoDesc": "Lino cálido, verde salvia y cifras en tinta: calma de día sin blanco clínico.",
+  "themeArcillaNocturnaName": "Arcilla Cálida",
+  "themeArcillaNocturnaDesc": "Tonos tierra cálidos y relajantes para reducir fatiga visual.",
+  "themeNegroOledName": "Negro Puro AMOLED",
+  "themeNegroOledDesc": "Contraste infinito a 0 nits para paneles AMOLED y ahorro de batería.",
+  "themeNxtpaperColorPaperName": "Papel en color",
+  "themeNxtpaperColorPaperDesc": "Colores suaves sobre fondo mate, cómodo al sol.",
+  "themeNxtpaperEinkLightName": "Papel claro",
+  "themeNxtpaperEinkLightDesc": "Tinta negra sobre papel: máximo contraste y sin estelas.",
+  "themeNxtpaperEinkDarkName": "Papel oscuro",
+  "themeNxtpaperEinkDarkDesc": "Tinta clara sobre fondo oscuro, para leer de noche.",
+  "themeNxtpaperSepiaName": "Papel sepia",
+  "themeNxtpaperSepiaDesc": "Tinta marrón sobre papel crema: menos luz azul para leer de noche.",
+  "themeZafiroProfundoName": "Zafiro Profundo",
+  "themeZafiroProfundoDesc": "Azul medianoche profundo con destellos zafiro y calma mental.",
+  "themeAmatistaZenName": "Amatista Mística",
+  "themeAmatistaZenDesc": "Misterio violeta y serenidad nocturna para un enfoque zen.",
+  "themeAtardecerDoradoName": "Atardecer Dorado",
+  "themeAtardecerDoradoDesc": "Calidez crepuscular, tonos cobrizos y energía dorada estimulante.",
+  "themeCyberpunkNeonName": "Neón Cyberpunk",
+  "themeCyberpunkNeonDesc": "Pizarra negra con fluor cian ultra-eléctrico y máxima vibra futurista.",
+  "themeBosqueBorealName": "Bosque Boreal",
+  "themeBosqueBorealDesc": "Pino nórdico oscuro, aire puro de montaña y concentración orgánica.",
+  "themeRubiCarmesiName": "Rubí Carmesí",
+  "themeRubiCarmesiDesc": "Grafito de lujo con matices carmesí vibrantes y porte audaz.",
+  "themeCerezoSakuraName": "Sakura Crepúsculo",
+  "themeCerezoSakuraDesc": "Noche de primavera oriental con acentos florales suaves y equilibrio.",
+  "themeBronceAntiguoName": "Bronce & Espresso",
+  "themeBronceAntiguoDesc": "Café de tueste natural y bronce vintage con textura reconfortante.",
+  "themeHieloArticoName": "Hielo Ártico",
+  "themeHieloArticoDesc": "Frescura glaciar pura, calma respiratoria y claridad mental.",
+  "themeLavandaCalmaName": "Lavanda Serenade",
+  "themeLavandaCalmaDesc": "Luz matinal suave con tonos lila calmantes para bajar el cortisol.",
+  "themeMentaCristalinaName": "Menta Cristalina",
+  "themeMentaCristalinaDesc": "Frescor botánico matutino, ligereza diurna y claridad clínica.",
+  "themeDunaSaharaName": "Duna Sahariana",
+  "themeDunaSaharaDesc": "Arenas cálidas y viento del desierto con un naranja fuego revitalizante.",
+  "themeNebulosaCosmicaName": "Nebulosa Cósmica",
+  "themeNebulosaCosmicaDesc": "Cielo astronómico y misterio interestelar en cada indicador biométrico.",
+  "themeTitanioMinimalName": "Titanio Industrial",
+  "themeTitanioMinimalDesc": "Titanio cepillado con verde lima atlético de alto rendimiento.",
+  "themeCoralAbisalName": "Coral Abisal",
+  "themeCoralAbisalDesc": "Profundidades marinas con destellos de coral vivo bioluminiscente.",
+  "privacyTitle": "Privacidad",
+  "privacyTodoSeQuedaEnTu": "Todo se queda en tu teléfono",
+  "privacyTuDecides": "Tú decides",
+  "backupShareSubject": "NB Capital: copia de seguridad",
+  "backupPickTitle": "Elige una copia de seguridad .sqlite de NB Capital",
+  "settingsLanguage": "Idioma",
+  "settingsLanguageSystem": "El del teléfono",
+  "pcTitulo": "Tu PC",
+  "pcSubtitulo": "Sincroniza con NB Capital de escritorio, sin nube",
+  "pcExplicacion": "Abre NB Capital en el PC, pulsa Dispositivos en la barra superior y escanea el código. Los datos viajan cifrados por tu red local; nada pasa por internet.",
+  "pcVincular": "Vincular con el PC",
+  "pcEscanearTitulo": "Escanea el código del PC",
+  "pcEscanearAyuda": "Lo encuentras en NB Capital de escritorio, en Dispositivos, en la barra superior.",
+  "pcVinculado": "Vinculado",
+  "pcUltima": "Última sincronización: {cuando}",
+  "@pcUltima": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "pcNunca": "Aún sin sincronizar",
+  "pcPendientes": "{n} cambios por enviar",
+  "@pcPendientes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pcEnRevision": "{n, plural, =1{1 cambio espera tu decisión en el PC} other{{n} cambios esperan tu decisión en el PC}}",
+  "@pcEnRevision": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pcRevisarVer": "Revisar cambios",
+  "pcRevisarTitulo": "Cambios en revisión",
+  "pcRevisarAyuda": "El PC también cambió estos datos. Aquí ves cómo están en este teléfono.",
+  "pcRevisarVacio": "No hay cambios en revisión.",
+  "pcRevisarBorrado": "Borrado en este teléfono",
+  "pcUsarEquipo": "Usar la del PC",
+  "pcConservarAyuda": "Para conservar la de este teléfono, elígela en NB Capital del PC: Dispositivos > Cambios por revisar.",
+  "pcAlDia": "Todo al día",
+  "pcSincronizarAhora": "Sincronizar ahora",
+  "pcSincronizando": "Sincronizando…",
+  "pcDesvincular": "Desvincular",
+  "pcDesvincularConfirmar": "¿Desvincular este teléfono? Tus datos se quedan en ambos equipos.",
+  "pcCancelar": "Cancelar",
+  "pcErrorQr": "Ese código no es de NB Capital o ya caducó. Genera uno nuevo en el PC.",
+  "pcErrorRed": "No encontramos el PC. Comprueba que esté encendido, con NB Capital abierto y en la misma red.",
+  "pcErrorAlmacen": "El teléfono no dejó leer su almacén seguro, donde se guarda el vínculo. Reinícialo y vuelve a entrar aquí.",
+  "pcErrorPermiso": "El PC ya no autoriza este teléfono. Vuelve a vincularlo.",
+  "pcConCodigo": "Usar código en texto",
+  "pcCodigoTitulo": "Código del PC",
+  "pcCodigoAyuda": "Pega el código que muestra el PC en Dispositivos, en la barra superior.",
+  "pcCodigoVincular": "Vincular",
+  "lenguajeTitulo": "Lenguaje de diseño",
+  "lenguajeTonal": "Tonal",
+  "lenguajeSuave": "Suave",
+  "lenguajeNitido": "Nítido",
+  "lenguajeTonalNota": "Superficies de color y formas redondeadas.",
+  "lenguajeSuaveNota": "Tarjetas con trazo fino y cápsulas suaves.",
+  "lenguajeNitidoNota": "Fondo continuo, esquinas rectas y barra de acento.",
+  "widgetsTitulo": "Widgets de inicio",
+  "widgetsAMano": "Mantén pulsada la pantalla de inicio, abre «Widgets» y busca NB Capital.",
+  "temasTitle": "Temas",
+  "temasTileHint": "Cien temas de la suite, con los de NB Capital primero",
+  "temasPersonales": "Personales",
+  "temasTodos": "Todos ({count})",
+  "@temasTodos": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hubTileHint": "Continuidad con tu PC y estado del vínculo",
+  "hubEstadoTitulo": "Continuidad con el PC",
+  "hubEstadoTexto": "NB Capital se sincroniza con su versión de escritorio por tu red local, cifrado y sin nube. El vínculo único de la suite (NB Mesh) lo gestiona NB Hub Mobile; este enlace propio sigue funcionando sin él.",
+  "hubEstadoVinculado": "Estado: vinculado con el PC",
+  "hubEstadoSinVincular": "Estado: sin vincular",
+  "hubSuiteTitulo": "En el ecosistema de NB Hub",
+  "hubSuiteEnlaces": "Los resultados de NB Capital en NB Hub Mobile abren esta app directamente en la sección que corresponde.",
+  "permissionOpenSettings": "Abrir ajustes",
+  "permissionDeniedCamera": "NB Capital no tiene permiso de cámara. Actívalo en los ajustes de la app para escanear códigos.",
+  "permissionDeniedNotifications": "Las notificaciones están desactivadas: los avisos no se verán. Actívalas en los ajustes de la app.",
+  "permissionDeniedExactAlarms": "Sin alarmas exactas los recordatorios pueden llegar con unos minutos de retraso.",
+  "backupAutoTitle": "Las que se hacen solas",
+  "backupAutoNone": "Todavía no hay ninguna. La app hace una al día.",
+  "backupAutoHint": "Una al día. Se conservan las {n} últimas en este teléfono.",
+  "@backupAutoHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "backupTapToRestore": "Toca para recuperarla",
+  "backupBeforeRestore": "Lo que tenías antes de la última restauración",
+  "backupRestoreSavedTitle": "¿Recuperar esta copia?",
+  "backupRestoreSavedBody": "Tus datos volverán a como estaban el {cuando}. Lo que tienes ahora se guarda antes, por si quieres volver.",
+  "@backupRestoreSavedBody": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRestoreSavedAction": "Recuperar",
+  "appName": "NB Capital",
+  "capHoy": "Hoy",
+  "capAyer": "Ayer",
+  "capManana": "Mañana",
+  "capNavMovimientos": "Movimientos",
+  "capNavCuaderno": "Cuaderno",
+  "capNavMas": "Más",
+  "capUltimos": "Lo último",
+  "capPrimeroTexto": "Anota lo primero que gastes o recibas y esta pantalla empieza a contarte tu mes.",
+  "capAgendaVacia": "Nada por pagar ni cobrar en los próximos días.",
+  "capFalloLectura": "No se pudieron leer tus datos.",
+  "capReintentar": "Reintentar",
+  "capQuitar": "Quitar",
+  "capErrDatos": "Revisa los datos: hay alguno que no es válido.",
+  "capErrNoExiste": "Eso ya no existe. Puede que se borrara desde otro equipo.",
+  "capErrCuentaEnUso": "Esa cuenta tiene movimientos. Archívala para dejar de verla sin perderlos.",
+  "capErrMonedas": "Las dos cuentas deben tener la misma moneda.",
+  "capErrTasa": "Falta la tasa de cambio entre esas monedas. Anótala en Laboratorio.",
+  "capErrClavePdf": "Este PDF pide una clave.",
+  "capErrArchivo": "No se pudo leer ese archivo.",
+  "capErrGeneral": "No se pudo completar. Inténtalo de nuevo.",
+  "capCuantos": "{n, plural, =1{1 movimiento} other{{n} movimientos}}",
+  "@capCuantos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capBorrados": "{n, plural, =1{Movimiento borrado} other{{n} movimientos borrados}}",
+  "@capBorrados": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capFechas": "Fechas",
+  "capLimpiar": "Quitar filtros",
+  "capElegirFechas": "Elegir fechas",
+  "capSiempre": "Desde siempre",
+  "capSinCuentas": "Primero crea una cuenta: los movimientos entran y salen de ella.",
+  "capGuardado": "Guardado",
+  "capGuardarYOtro": "Guardar y anotar otro",
+  "capCambiarSigno": "Cambiar el signo",
+  "capBorrarCifra": "Borrar la última cifra",
+  "capDecimales": "Decimales",
+  "capModCuentas": "Cuentas",
+  "capNCuentas": "{n, plural, =1{1 cuenta} other{{n} cuentas}}",
+  "@capNCuentas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capNPersonas": "{n, plural, =1{1 persona} other{{n} personas}}",
+  "@capNPersonas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capNBolsillos": "{n, plural, =1{1 bolsillo} other{{n} bolsillos}}",
+  "@capNBolsillos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capNMetas": "{n, plural, =1{1 meta} other{{n} metas}}",
+  "@capNMetas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capNDeudas": "{n, plural, =1{1 deuda} other{{n} deudas}}",
+  "@capNDeudas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capNSuscripciones": "{n, plural, =1{1 suscripción} other{{n} suscripciones}}",
+  "@capNSuscripciones": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capNGrupos": "{n, plural, =1{1 grupo} other{{n} grupos}}",
+  "@capNGrupos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "capModSuscripciones": "Suscripciones y mercado",
+  "capModInversiones": "Inversiones",
+  "capModInversionesSub": "Portafolio y activos",
+  "capModLaboratorio": "Laboratorio",
+  "capModLaboratorioSub": "Calculadoras y tasas de cambio",
+  "capTraerDatos": "Traer datos",
+  "capImportarSub": "El extracto del banco en CSV, OFX o PDF",
+  "capFacturaSub": "Desde el código QR, una foto o un PDF",
+  "capSaldoDeudaAyuda": "Si debes dinero, escríbelo en negativo.",
+  "capBorrarConfirmar": "Se borrará {texto}. No se puede deshacer.",
+  "@capBorrarConfirmar": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "capBolsilloDeMeta": "Bolsillo donde ahorras",
+  "capPrioridadAlta": "Alta",
+  "capPrioridadMedia": "Media",
+  "capPrioridadBaja": "Baja",
+  "capTasa": "Tasa",
+  "capSaldoIgualAyuda": "Déjalo vacío si aún debes todo el capital.",
+  "capSinConexion": "No se pudieron consultar los precios. Revisa tu conexión.",
+  "capRadar": "Radar",
+  "capMercado": "Mercado",
+  "capCadaCuanto": "Cada cuánto",
+  "capEscanear": "Escanear el código",
+  "capEscanearAyuda": "Centra el código en el recuadro.",
+  "capLinterna": "Linterna",
+  "capRecibo": "Recibo",
+  "capReciboTitulo": "Recibo de pago",
+  "capReciboProxima": "Próxima cuota",
+  "capReciboSaldado": "Pagado por completo. ¡Gracias!",
+  "capReciboPendientes": "Cuotas pendientes",
+  "capReciboImagen": "Imagen",
+  "capReciboPdf": "Documento PDF",
+  "capReciboTexto": "Texto",
+  "capCompartir": "Compartir",
+  "capCalculadora": "Calculadora",
+  "capMesAMes": "Mes a mes",
+  "capTasasPrivacidad": "Solo se consultan tasas públicas cuando tú lo pides. Tus montos no salen del teléfono.",
+  "capImportarTexto": "Elige la cuenta y el archivo que descargaste de tu banco. Lo revisas fila por fila antes de guardar nada, y lo repetido se reconoce solo.",
+  "capFacturaTexto": "Escanea el código de la factura electrónica o elige una foto o un PDF. Se lee en este teléfono y tú confirmas antes de guardar.",
+  "capFacturaAyuda": "Apunta al código QR de la factura.",
+  "capAvisoDiscreto": "Tienes algo pendiente. Toca para verlo.",
+  "capAvisoPosponer": "En 1 hora",
+  "capAvisos": "Avisos",
+  "capAvisosSub": "Antes de cada cobro o pago, una sola vez",
+  "capAvisosHora": "A qué hora",
+  "capElMismoDia": "El mismo día",
+  "capDiscretosAyuda": "Los avisos y los widgets no muestran montos ni nombres.",
+  "capDiasDePagoAyuda": "Hasta cuatro días. Si el mes es más corto, cuenta el último. Puedes dejarlo sin marcar.",
+  "capSinDiasDePago": "Sin días fijos",
+  "capSobreTiSub": "Tu país decide cómo se escriben las cifras. Todo se queda en este teléfono.",
+  "capTraerDelOrdenador": "Traer mis datos del PC",
+  "capTraerDelOrdenadorSub": "Si ya usas NB Capital allí, escanea su código y sigue donde ibas.",
+  "capQuitarFoto": "Quitar la foto",
+  "capPrivacidadSub": "Qué se guarda y qué sale del teléfono",
+  "capPermisoCamara": "Para leer el código de una factura o vincular tu PC",
+  "capPermisoAvisos": "Para avisarte de cobros y pagos",
+  "capPermisoAlarmas": "Para que los avisos lleguen a la hora que elegiste",
+  "capHubCompartir": "Compartir con NB Hub",
+  "capHubCompartirAyuda": "Tus cuentas, el mes y lo que vence se ven en el tablero, la agenda y la búsqueda de NB Hub Mobile. Nunca los números de cuenta.",
+  "capHubMontos": "Mostrar los montos",
+  "capHubMontosAyuda": "Sin esto solo se ven nombres, fechas y la proporción del mes. Con los avisos discretos siempre van ocultos.",
+  "capWidgetMes": "Este mes",
+  "capWidgetMesNota": "Lo que va gastado y un botón para anotar",
+  "capWidgetProximos": "Lo que viene",
+  "capWidgetProximosNota": "Tus próximos pagos y cobros",
+  "capWidgetMesGastado": "gastado este mes",
+  "capWidgetMesDe": "de {monto} que entraron",
+  "@capWidgetMesDe": {
+    "placeholders": {
+      "monto": {
+        "type": "String"
+      }
+    }
+  },
+  "capWidgetMesProporcion": "de lo que entró este mes",
+  "capWidgetProximosVacio": "Nada por pagar en los próximos días",
+  "capAcercaAviso": "NB Capital organiza lo que tú anotas. Sus cálculos orientan, pero no son asesoría financiera, legal ni tributaria. No se conecta a tus bancos ni mueve tu dinero.",
+  "capPrivTodoAqui": "NB Capital no te pide registrarte y no tiene servidores ni analítica. Tus datos viven dentro de la app, en este teléfono, y solo salen si tú los compartes o los sincronizas con tu PC. Al desinstalarla se borran.",
+  "capPrivBancosTitulo": "Tus bancos",
+  "capPrivBancos": "La app nunca pide usuarios ni contraseñas del banco y no puede mover dinero. Los extractos y facturas que eliges se leen en el teléfono; la clave de un PDF se usa para abrirlo y no se guarda.",
+  "capPrivCamaraTitulo": "Cámara y fotos",
+  "capPrivCamara": "La cámara solo se enciende para leer un código, y lo que ve no se guarda. De tus fotos, la app recibe únicamente las que tú eliges.",
+  "capPrivInternetTitulo": "Lo único que usa internet",
+  "capPrivInternet": "Tres consultas, y solo cuando tú las pides: tasas de cambio, precios de inversiones (se envía el símbolo, nunca cuánto tienes) y versiones nuevas de la app.",
+  "capPrivOrdenadorTitulo": "Tu PC",
+  "capPrivOrdenador": "Si lo vinculas, los datos viajan cifrados por tu red local, directamente entre los dos equipos. Puedes desvincularlo cuando quieras.",
+  "capPrivHubTitulo": "NB Hub y los widgets",
+  "capPrivHub": "NB Hub Mobile no ve nada hasta que lo enciendes en Ajustes, y tú decides si incluye montos. Los widgets muestran cifras en tu pantalla de inicio, salvo con los avisos discretos.",
+  "capPrivAvisos": "Se programan en el teléfono, sin internet. Con los avisos discretos, que vienen encendidos, no muestran montos ni nombres.",
+  "capPrivDecides": "Puedes retirar cualquier permiso en los ajustes del teléfono: la app sigue funcionando sin él. También puedes llevarte una copia completa de tus datos cuando quieras.",
+  "onbWelcomeBody": "Tu dinero claro, sin entregárselo a nadie. Sin cuentas y sin nube: todo se guarda en este teléfono.",
+  "scanCameraDeniedBody": "Permite la cámara en Ajustes para escanear. Mientras tanto, puedes escribir los datos a mano.",
+  "scanCameraErrorBody": "Cierra otras apps que la usen e inténtalo de nuevo, o escribe los datos a mano.",
+  "widgetsNota": "Tu mes y lo que viene, sin abrir la app",
+  "capBloqueo": "Bloqueo de la app",
+  "capBloqueoSub": "Pide tu huella, tu cara o la clave del teléfono al abrir y tras un minuto fuera. No tapa los widgets",
+  "capBloqueoMotivo": "Confirma que eres tú",
+  "capBloqueoFalta": "Tu teléfono no tiene bloqueo de pantalla. Ponle uno en los ajustes del sistema y vuelve aquí",
+  "capBloqueada": "NB Capital está bloqueada",
+  "capDesbloquear": "Desbloquear"
+}

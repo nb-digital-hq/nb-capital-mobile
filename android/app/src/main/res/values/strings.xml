@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del lado nativo (canal de avisos y widgets). Español es el idioma por defecto;
+     values-en y values-pt los traducen. -->
+<resources>
+    <string name="canal_vencimientos">Vencimientos</string>
+    <string name="canal_vencimientos_detalle">Suscripciones, tarjetas, deudas, cuotas por cobrar y CDT, a la hora que elijas.</string>
+    <string name="widget_mes">Este mes</string>
+    <string name="widget_mes_detalle">Lo que va gastado y un botón para anotar</string>
+    <string name="widget_proximos">Lo que viene</string>
+    <string name="widget_proximos_detalle">Tus próximos pagos y cobros</string>
+    <string name="widget_nuevo">Añadir movimiento</string>
+    <string name="widget_ej_mes">Abre NB Capital y aquí verás tu mes</string>
+    <string name="widget_ej_proximos">Abre NB Capital y aquí verás lo que vence</string>
+</resources>

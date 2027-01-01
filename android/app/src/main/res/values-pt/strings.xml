@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="canal_vencimientos">Vencimentos</string>
+    <string name="canal_vencimientos_detalle">Assinaturas, cartões, dívidas, parcelas a receber e CDB, na hora que você escolher.</string>
+    <string name="widget_mes">Este mês</string>
+    <string name="widget_mes_detalle">O que você já gastou e um botão para anotar</string>
+    <string name="widget_proximos">O que vem aí</string>
+    <string name="widget_proximos_detalle">Seus próximos pagamentos e cobranças</string>
+    <string name="widget_nuevo">Adicionar movimento</string>
+    <string name="widget_ej_mes">Abra o NB Capital e seu mês aparece aqui</string>
+    <string name="widget_ej_proximos">Abra o NB Capital e seus vencimentos aparecem aqui</string>
+</resources>

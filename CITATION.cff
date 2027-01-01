@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "NB Capital Mobile"
+abstract: >-
+  Personal finance on your phone: accounts, envelopes, goals, debts, cards, subscriptions, investments and a
+  notebook for loans and instalment sales. Everything stays on the device, with no account, no cloud and no
+  telemetry.
+type: software
+authors:
+  - name: "NB Digital"
+  - name: "The NB Capital Mobile Authors"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/nb-digital-hq/nb-capital-mobile"
+keywords:
+  - personal-finance
+  - budgeting
+  - expense-tracker
+  - local-first
+  - offline
+  - privacy
+  - flutter
+  - android
+date-released: 2026-12-31

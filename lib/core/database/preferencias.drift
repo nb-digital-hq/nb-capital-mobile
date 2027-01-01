@@ -1,0 +1,5 @@
+-- Preferencias propias del teléfono: tema, idioma, lenguaje, tablero y navegación.
+CREATE TABLE ui_preferences (
+    pref_key TEXT NOT NULL PRIMARY KEY,
+    pref_value TEXT NOT NULL
+) AS UiPreference;
